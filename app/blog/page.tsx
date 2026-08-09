@@ -1,26 +1,7 @@
-const articles = [
-  {
-    title: "AWS Transit Gateway: Connecting VPCs Across Regions",
-    description:
-      "A practical walkthrough of connecting AWS VPCs across regions using Transit Gateway.",
-    category: "AWS",
-    date: "2026",
-  },
-  {
-    title: "AWS VPC Peering: Connecting Private Networks",
-    description:
-      "Understanding private communication between VPCs using VPC Peering.",
-    category: "Networking",
-    date: "2026",
-  },
-  {
-    title: "AWS Systems Manager Session Manager",
-    description:
-      "Learning secure EC2 access through Systems Manager without traditional SSH.",
-    category: "DevOps",
-    date: "2026",
-  },
-];
+import Link from "next/link";
+import { getAllContent } from "@/lib/mdx";
+
+const articles = getAllContent("blog");
 
 export default function BlogPage() {
   return (
@@ -43,29 +24,32 @@ export default function BlogPage() {
       {/* ADD THE ARTICLE LIST AFTER THE INTRO ABOVE */}
       <div className="mt-16 divide-y divide-border border-y border-border">
         {articles.map((article) => (
-          <article key={article.title} className="py-8">
+          <article key={article.slug} className="py-8">
             <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
               <div>
                 <p className="font-mono text-xs text-muted-foreground">
-                  {article.category}
+                  {article.frontmatter.category}
                 </p>
 
                 <h2 className="mt-2 text-2xl font-semibold tracking-tight">
-                  {article.title}
+                  <Link href={`/blog/${article.slug}`}>
+                    {article.frontmatter.title}
+                  </Link>
                 </h2>
 
                 <p className="mt-3 max-w-2xl leading-7 text-muted-foreground">
-                  {article.description}
+                  {article.frontmatter.description}
                 </p>
               </div>
 
               <span className="shrink-0 text-sm text-muted-foreground">
-                {article.date}
+                {article.frontmatter.date}
               </span>
             </div>
           </article>
         ))}
       </div>
+
     </section>
   );
 }
