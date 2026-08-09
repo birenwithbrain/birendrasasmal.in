@@ -26,10 +26,7 @@ export default function RootLayout({
   children,
 }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      // className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
+    <html lang="en">
       <body className="min-h-screen bg-background font-sans">
         <div className="flex min-h-screen flex-col">
           <Navbar />
