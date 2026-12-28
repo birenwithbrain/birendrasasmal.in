@@ -1,33 +1,13 @@
 import Link from "next/link";
+import { getAllContent } from "@/lib/mdx";
 
-const projects = [
-  {
-    title: "AWS Infrastructure Lab",
-    description:
-      "Hands-on AWS networking and infrastructure work covering VPCs, subnets, routing, and cloud architecture.",
-    tags: ["AWS", "VPC", "Networking"],
-    href: "/projects",
-  },
-  {
-    title: "DevOps Portfolio",
-    description:
-      "This portfolio website, built to document projects, DevOps labs, technical articles, and my engineering journey.",
-    tags: ["Next.js", "TypeScript", "Cloudflare"],
-    href: "/projects",
-  },
-  {
-    title: "Coming Soon",
-    description:
-      "A new project will appear here as I continue building and experimenting.",
-    tags: ["Coming Soon"],
-    href: "/projects",
-  },
-];
+const projects = getAllContent("projects")
+  .filter((project) => project.frontmatter.featured)
+  .slice(0, 3);
 
 export function FeaturedProjects() {
   return (
     <section className="mx-auto max-w-7xl px-6 py-16">
-      {/* ADD THIS AFTER THE SECTION'S OPENING TAG */}
       <div className="mb-8">
         <p className="font-mono text-sm text-muted-foreground">
           Selected Work
@@ -43,24 +23,35 @@ export function FeaturedProjects() {
         </p>
       </div>
 
-      {/* ADD THE PROJECT GRID AFTER THE DIV ABOVE */}
       <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {projects.map((project) => (
           <Link
-            key={project.title}
-            href={project.href}
+            key={project.slug}
+            href={`/projects/${project.slug}`}
             className="group rounded-xl border border-border bg-card p-6 transition-colors hover:bg-muted"
           >
-            <h3 className="text-xl font-semibold tracking-tight">
-              {project.title}
+            <div className="flex items-center justify-between gap-3">
+              <p className="font-mono text-xs text-muted-foreground">
+                {project.frontmatter.category}
+              </p>
+
+              {project.frontmatter.status ? (
+                <span className="rounded-md border border-border px-2 py-1 text-xs text-muted-foreground">
+                  {project.frontmatter.status}
+                </span>
+              ) : null}
+            </div>
+
+            <h3 className="mt-3 text-xl font-semibold tracking-tight">
+              {project.frontmatter.title}
             </h3>
 
             <p className="mt-3 text-sm leading-6 text-muted-foreground">
-              {project.description}
+              {project.frontmatter.description}
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2">
-              {project.tags.map((tag) => (
+              {project.frontmatter.tags.map((tag) => (
                 <span
                   key={tag}
                   className="rounded-md border border-border px-2 py-1 text-xs text-muted-foreground"

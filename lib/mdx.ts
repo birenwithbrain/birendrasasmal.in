@@ -3,11 +3,12 @@ import path from "path";
 import matter from "gray-matter";
 import type { ContentItem } from "@/types/content";
 
+type ContentType = "blog" | "labs" | "projects";
 
 const contentDirectory = path.join(process.cwd(), "content");
 
 export function getContentBySlug(
-  type: "blog" | "labs",
+  type: ContentType,
   slug: string
 ): ContentItem {
   const filePath = path.join(
@@ -17,9 +18,7 @@ export function getContentBySlug(
   );
 
   const fileContent = fs.readFileSync(filePath, "utf8");
-
   const { data, content } = matter(fileContent);
-
   const frontmatter = data as ContentItem["frontmatter"];
 
   return {
@@ -29,9 +28,7 @@ export function getContentBySlug(
   };
 }
 
-export function getAllContent(
-  type: "blog" | "labs"
-): ContentItem[] {
+export function getAllContent(type: ContentType): ContentItem[] {
   const directory = path.join(contentDirectory, type);
 
   const files = fs
@@ -40,7 +37,6 @@ export function getAllContent(
 
   const content = files.map((file) => {
     const slug = file.replace(/\.mdx$/, "");
-
     return getContentBySlug(type, slug);
   });
 

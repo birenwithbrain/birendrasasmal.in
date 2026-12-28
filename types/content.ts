@@ -4,6 +4,8 @@ export interface ContentFrontmatter {
   category: string;
   date: string;
   tags: string[];
+  status?: string;
+  featured?: boolean;
 }
 
 export interface ContentItem {

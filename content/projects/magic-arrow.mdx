@@ -1,0 +1,45 @@
+---
+title: "Magic Arrow"
+description: "An experimental Windows desktop assistant combining a compact on-screen interface, voice interaction, local speech recognition, and an on-device language model."
+category: "Desktop AI"
+date: "2026-12-28"
+status: "In Progress"
+featured: true
+tags:
+  - Python
+  - Voice AI
+  - Whisper
+  - Ollama
+  - Windows
+---
+
+# Magic Arrow
+
+Magic Arrow is an experimental desktop assistant for Windows. The project explores a more direct way to interact with a computer through voice and a small, always-available visual interface.
+
+The project is under active development. This page records the current direction and the components explored so far, rather than presenting unfinished capabilities as complete.
+
+## Goal
+
+Build a desktop assistant that can understand spoken requests, communicate its current state clearly, and eventually carry out useful computer tasks through mouse and keyboard interaction.
+
+## Interface
+
+The visual interface is built around a translucent orb with a cyan glow and animated mist. A conversation pill appears beneath it to show the current interaction state, such as listening, processing, or responding.
+
+## Current technical direction
+
+- **Speech recognition:** Whisper small is used to keep the recognition model practical for local use.
+- **Language model:** Ollama runs the local `qwen3:1.7b` model for request understanding and planning.
+- **Wake word:** Sherpa ONNX is being explored for hands-free activation.
+- **Desktop interaction:** The intended control layer combines mouse and keyboard actions so the assistant can work with ordinary Windows applications.
+
+## Engineering challenges
+
+The main work has been making the components cooperate reliably. Speech recognition can mishear application names, local model output can be malformed, and action plans need predictable validation before execution.
+
+These are active engineering problems, not solved features. The next iterations focus on reliable intent extraction, safer action execution, and clearer recovery when speech or planning fails.
+
+## Repository
+
+Source code: [birenwithbrain/magic-arrow](https://github.com/birenwithbrain/magic-arrow)
