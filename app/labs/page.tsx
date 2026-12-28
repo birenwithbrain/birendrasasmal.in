@@ -1,28 +1,7 @@
 import Link from "next/link";
+import { getAllContent } from "@/lib/mdx";
 
-const labs = [
-  {
-    title: "AWS Transit Gateway",
-    slug: "aws-transit-gateway",
-    description:
-      "Connected VPCs across AWS regions using Transit Gateway and Transit Gateway peering.",
-    tags: ["AWS", "Networking", "Transit Gateway"],
-  },
-  {
-    title: "VPC Peering",
-    slug: "vpc-peering",
-    description:
-      "Configured private communication between VPCs and validated connectivity between private resources.",
-    tags: ["AWS", "VPC", "Networking"],
-  },
-  {
-    title: "SSM through VPC Endpoints",
-    slug: "ssm-vpc-endpoints",
-    description:
-      "Configured Systems Manager access to private EC2 instances using VPC endpoints instead of a NAT Gateway.",
-    tags: ["AWS", "SSM", "VPC Endpoints"],
-  },
-];
+const labs = getAllContent("labs");
 
 export default function LabsPage() {
   return (
@@ -42,24 +21,27 @@ export default function LabsPage() {
         </p>
       </div>
 
-      {/* ADD THE LAB GRID AFTER THE INTRO ABOVE */}
       <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
         {labs.map((lab) => (
           <Link
-            key={lab.title}
+            key={lab.slug}
             href={`/labs/${lab.slug}`}
             className="rounded-xl border border-border bg-card p-6 transition-colors hover:bg-muted"
           >
-            <h2 className="text-xl font-semibold tracking-tight">
-              {lab.title}
+            <p className="font-mono text-xs text-muted-foreground">
+              {lab.frontmatter.category}
+            </p>
+
+            <h2 className="mt-2 text-xl font-semibold tracking-tight">
+              {lab.frontmatter.title}
             </h2>
 
             <p className="mt-4 text-sm leading-6 text-muted-foreground">
-              {lab.description}
+              {lab.frontmatter.description}
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2">
-              {lab.tags.map((tag) => (
+              {lab.frontmatter.tags.map((tag) => (
                 <span
                   key={tag}
                   className="rounded-md border border-border px-2 py-1 text-xs text-muted-foreground"
