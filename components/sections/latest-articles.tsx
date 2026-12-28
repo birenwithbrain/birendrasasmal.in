@@ -1,28 +1,7 @@
 import Link from "next/link";
+import { getAllContent } from "@/lib/mdx";
 
-const articles = [
-  {
-    title: "AWS Transit Gateway: Connecting VPCs Across Regions",
-    description:
-      "A practical walkthrough of connecting AWS VPCs across regions using Transit Gateway peering.",
-    date: "2026",
-    tags: ["AWS", "Networking"],
-  },
-  {
-    title: "AWS VPC Peering: Connecting Private Networks",
-    description:
-      "Understanding and implementing private communication between VPCs using VPC Peering.",
-    date: "2026",
-    tags: ["AWS", "VPC"],
-  },
-  {
-    title: "AWS Systems Manager Session Manager",
-    description:
-      "Exploring secure EC2 access through Session Manager without relying on SSH.",
-    date: "2026",
-    tags: ["AWS", "SSM", "DevOps"],
-  },
-];
+const articles = getAllContent("blog").slice(0, 3);
 
 export function LatestArticles() {
   return (
@@ -45,22 +24,26 @@ export function LatestArticles() {
       <div className="divide-y divide-border rounded-xl border border-border">
         {articles.map((article) => (
           <Link
-            key={article.title}
-            href="/blog"
+            key={article.slug}
+            href={`/blog/${article.slug}`}
             className="block p-6 transition-colors hover:bg-muted"
           >
             <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
               <div>
-                <h3 className="text-lg font-semibold tracking-tight">
-                  {article.title}
+                <p className="font-mono text-xs text-muted-foreground">
+                  {article.frontmatter.category}
+                </p>
+
+                <h3 className="mt-2 text-lg font-semibold tracking-tight">
+                  {article.frontmatter.title}
                 </h3>
 
                 <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">
-                  {article.description}
+                  {article.frontmatter.description}
                 </p>
 
                 <div className="mt-4 flex flex-wrap gap-2">
-                  {article.tags.map((tag) => (
+                  {article.frontmatter.tags.map((tag) => (
                     <span
                       key={tag}
                       className="rounded-md border border-border px-2 py-1 text-xs text-muted-foreground"
@@ -71,9 +54,12 @@ export function LatestArticles() {
                 </div>
               </div>
 
-              <span className="shrink-0 text-sm text-muted-foreground">
-                {article.date}
-              </span>
+              <time
+                dateTime={article.frontmatter.date}
+                className="shrink-0 text-sm text-muted-foreground"
+              >
+                {article.frontmatter.date}
+              </time>
             </div>
           </Link>
         ))}

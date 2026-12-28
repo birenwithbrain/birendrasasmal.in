@@ -1,25 +1,7 @@
 import Link from "next/link";
+import { getAllContent } from "@/lib/mdx";
 
-const labs = [
-  {
-    title: "AWS Transit Gateway",
-    description:
-      "Connecting VPCs across regions using Transit Gateway and Transit Gateway peering.",
-    tags: ["AWS", "Networking", "Transit Gateway"],
-  },
-  {
-    title: "VPC Peering",
-    description:
-      "Connecting private resources between VPCs and validating private network communication.",
-    tags: ["AWS", "VPC", "Networking"],
-  },
-  {
-    title: "AWS Systems Manager",
-    description:
-      "Accessing private EC2 instances through Systems Manager Session Manager and VPC endpoints.",
-    tags: ["AWS", "SSM", "VPC Endpoints"],
-  },
-];
+const labs = getAllContent("labs").slice(0, 3);
 
 export function LatestLabs() {
   return (
@@ -42,20 +24,24 @@ export function LatestLabs() {
       <div className="grid gap-6 md:grid-cols-3">
         {labs.map((lab) => (
           <Link
-            key={lab.title}
-            href="/labs"
+            key={lab.slug}
+            href={`/labs/${lab.slug}`}
             className="group rounded-xl border border-border bg-card p-6 transition-colors hover:bg-muted"
           >
-            <h3 className="text-xl font-semibold tracking-tight">
-              {lab.title}
+            <p className="font-mono text-xs text-muted-foreground">
+              {lab.frontmatter.category}
+            </p>
+
+            <h3 className="mt-2 text-xl font-semibold tracking-tight">
+              {lab.frontmatter.title}
             </h3>
 
             <p className="mt-3 text-sm leading-6 text-muted-foreground">
-              {lab.description}
+              {lab.frontmatter.description}
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2">
-              {lab.tags.map((tag) => (
+              {lab.frontmatter.tags.map((tag) => (
                 <span
                   key={tag}
                   className="rounded-md border border-border px-2 py-1 text-xs text-muted-foreground"
