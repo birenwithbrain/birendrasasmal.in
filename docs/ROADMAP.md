@@ -2,7 +2,7 @@
 
 **Project:** [birendrasasmal.in](https://birendrasasmal.in)  
 **Repository:** `birenwithbrain/birendrasasmal.in`  
-**Roadmap version:** 1.0  
+**Roadmap version:** 1.1  
 **Last updated:** 2026-12-29  
 **Status:** Active
 
@@ -64,7 +64,7 @@ The project has one master roadmap. Phases describe outcomes; milestones and spr
 - Record existing errors, warnings, and technical debt.
 - Compare implemented routes and features against the agreed scope.
 - Identify incomplete, placeholder, broken, or unverified functionality.
-- Produce a prioritized gap list and assign each item to Phase 1 or Phase 2.
+- Produce a prioritized gap list and assign each item to the appropriate remaining phase, respecting the deferred final-stage work for DevOps Labs and Blog.
 
 **Exit criteria:**
 - The baseline is documented.
@@ -77,26 +77,25 @@ The project has one master roadmap. Phases describe outcomes; milestones and spr
 
 **Purpose:** Ensure the complete website exists end to end.
 
-**Required primary routes:**
+**Required primary routes for the core website:**
 - `/` — Home
 - `/about` — About
 - `/projects` — Projects
 - `/projects/[slug]` — Project case studies
-- `/labs` — DevOps Labs
-- `/labs/[slug]` — Lab details
-- `/blog` — Blog
-- `/blog/[slug]` — Article details
 - `/certifications` — Certifications
 - `/resume` — Resume
 - `/contact` — Contact
 
+**Deferred routes:** DevOps Labs (`/labs`, `/labs/[slug]`) and Blog (`/blog`) are intentionally excluded from this phase. They will be completed together in Phase 5, after the core website is complete. Do not create an internal `/blog/[slug]` article route.
+
 **Work:**
-- Complete the page and section structure for every required route.
-- Complete shared site layout, navigation, and footer.
+- Complete the page and section structure for every core website route listed above.
+- Complete shared site layout, navigation, and footer for the core website.
 - Establish reusable page and content presentation boundaries.
-- Ensure MDX content types and detail-page templates have the required structure.
-- Add appropriate loading, empty, and not-found page structures where needed.
+- Ensure project MDX content and project case-study templates have the required structure.
+- Add appropriate loading, empty, and not-found page structures where needed for the core website.
 - Keep the existing route and content architecture unless a verified requirement demands a change.
+- Do not expand or implement the Labs and Blog sections during this phase; their existing repository code may remain untouched until Phase 5.
 
 **Exit criteria:**
 - Every required route exists.
@@ -109,9 +108,9 @@ The project has one master roadmap. Phases describe outcomes; milestones and spr
 **Purpose:** Make the website work correctly before the visual transformation.
 
 **Work:**
-- Verify MDX retrieval, metadata, listing, and detail rendering for projects, labs, and blog posts.
-- Make homepage previews derive from the content sources.
-- Make Command Center metrics data-driven and evidence-based.
+- Verify MDX retrieval, metadata, listing, and detail rendering for projects.
+- Make core homepage previews derive from their actual content sources. Labs and Blog previews are deferred until Phase 5.
+- Make Command Center metrics data-driven and evidence-based; do not display Labs or article counts as completed achievements before those sections are implemented and populated.
 - Complete certification data and certificate links where available.
 - Verify resume viewing and downloading using the real resume asset.
 - Verify contact methods and social links.
@@ -184,7 +183,8 @@ The project has one master roadmap. Phases describe outcomes; milestones and spr
 
 **Work:**
 - Redesign the homepage around the approved hybrid direction.
-- Redesign About, Projects, Labs, Blog, Certifications, Resume, and Contact.
+- Redesign About, Projects, Certifications, Resume, and Contact, along with the shared navigation, footer, and homepage.
+- Do not include DevOps Labs or Blog in this visual transformation; they are added and designed in Phase 5.
 - Replace generic layouts and cards where the design calls for more distinctive compositions.
 - Integrate selected inspiration components and custom visuals.
 - Apply the approved design tokens and typography.
@@ -200,7 +200,32 @@ The project has one master roadmap. Phases describe outcomes; milestones and spr
 - No unverified metrics or misleading visual content is introduced.
 - Motion and interactive elements are usable with keyboard and assistive technologies.
 
-### Phase 5 — Quality engineering and production release
+### Phase 5 — Add the deferred DevOps Labs and Blog sections
+
+**Prerequisite:** The core website has completed Phases 1–4: its structure and functionality work, and its approved visual transformation is complete.
+
+**Purpose:** Add DevOps Labs and Blog as the final website sections, without delaying or complicating completion of the core portfolio.
+
+**DevOps Labs requirements:**
+- Add `/labs` as the Labs listing page and `/labs/[slug]` for individual lab details.
+- Present each lab using the agreed knowledge-base structure: theory, architecture diagram, AWS services used, implementation steps, commands, troubleshooting, lessons learned, and references.
+- Use real, completed lab work and supporting evidence. Do not present planned or incomplete experiments as completed labs.
+- Add Labs navigation and homepage previews only at this stage.
+
+**Blog requirements:**
+- Keep `/blog` as a simple external-publication showcase. Do not create internal `/blog/[slug]` article pages or an MDX publishing system for Blog.
+- Display articles as simple cards containing a preview image from the corresponding Medium or Substack article, the article title, an optional short description, and a clear Medium/Substack platform label.
+- Each card links directly to the original Medium or Substack article and opens it in a new tab using safe link attributes (`target="_blank"` and `rel="noopener noreferrer"`).
+- Do not add reading time, table of contents, tags, related-article systems, share buttons, or other blog-platform complexity.
+- Add Blog navigation and homepage article previews only at this stage, following the same simple external-link behaviour.
+
+**Exit criteria:**
+- Labs listing and detail pages present real lab work using the agreed structure.
+- Blog cards show the correct article preview and metadata and open the original publication in a new tab.
+- Navigation and homepage previews for both sections work correctly.
+- No internal Blog article routes or unnecessary publishing features are introduced.
+
+### Phase 6 — Quality engineering and production release
 
 **Purpose:** Validate the complete experience and prepare it for production.
 
@@ -213,7 +238,7 @@ The project has one master roadmap. Phases describe outcomes; milestones and spr
 - Run production build, lint, and relevant automated checks.
 - Run Lighthouse audits and address meaningful issues.
 - Verify Cloudflare Pages deployment, custom domain, DNS, and analytics.
-- Test production routes and key user journeys.
+- Test all production routes and key user journeys, including the Labs and external Blog sections added in Phase 5.
 
 **Exit criteria:**
 - Production build and required checks pass.
@@ -282,6 +307,9 @@ The Phase 0 audit results must update this checkpoint before Phase 1 sprint scop
 - This roadmap does not authorize a framework, hosting, routing, or content-architecture migration.
 - Visual design can change substantially; the underlying application architecture should not change without an explicit, evidence-based decision.
 - The palette is not permanently locked by the reference concepts.
+- DevOps Labs and Blog are deliberately deferred until Phase 5. Do not prioritize their implementation, redesign, or homepage previews while completing the core website.
+- Blog is an external-publication showcase, not an internal publishing platform. Its cards link to Medium or Substack articles in a new tab.
+- Existing Labs and Blog code may remain in the repository until Phase 5; this scope change does not require premature deletion or refactoring.
 - Use inspiration resources extensively but selectively; adapt components to the portfolio rather than assembling a disconnected effects showcase.
 - Do not add speculative Version 2 or Version 3 features to the Version 1 scope without an explicit scope decision.
 
