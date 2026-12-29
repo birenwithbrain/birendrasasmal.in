@@ -25,13 +25,9 @@ export function CommandCenter() {
       className="mx-auto max-w-7xl px-6 py-16"
     >
       <div className="mb-8">
-        <p className="font-mono text-sm text-muted-foreground">
-          Portfolio Snapshot
-        </p>
-
         <h2
           id="command-center-title"
-          className="mt-2 text-3xl font-semibold tracking-tight"
+          className="text-3xl font-semibold tracking-tight"
         >
           Building through practice.
         </h2>
