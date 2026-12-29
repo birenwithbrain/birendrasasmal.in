@@ -15,17 +15,24 @@ export default function ResumePage() {
           certifications, and experience.
         </p>
 
-        <p className="mt-6 text-sm leading-7 text-muted-foreground">
-          The downloadable resume will be available here soon. In the meantime,
-          please use the contact page to request a copy.
-        </p>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex rounded-md bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+          >
+            View resume
+          </a>
 
-        <a
-          href="/contact"
-          className="mt-8 inline-flex rounded-md border border-border px-5 py-3 text-sm font-medium transition-colors hover:bg-muted"
-        >
-          Contact me
-        </a>
+          <a
+            href="/resume.pdf"
+            download="Birendra-Sasmal-Resume.pdf"
+            className="inline-flex rounded-md border border-border px-5 py-3 text-sm font-medium transition-colors hover:bg-muted"
+          >
+            Download PDF
+          </a>
+        </div>
       </div>
     </section>
   );
