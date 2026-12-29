@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Resume | Birendra Sasmal",
+  description:
+    "View or download Birendra Sasmal's resume, covering education, technical skills, projects, and professional development.",
+};
+
 export default function ResumePage() {
   return (
     <section className="mx-auto max-w-5xl px-6 py-24 md:py-32">
