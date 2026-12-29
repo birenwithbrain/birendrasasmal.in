@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "About | Birendra Sasmal",
@@ -34,6 +35,15 @@ export default function AboutPage() {
           This website is my engineering portfolio and a record of that
           journey.
         </p>
+      </div>
+
+      <div className="mt-10">
+        <Link
+          href="/resume"
+          className="inline-flex rounded-md bg-foreground px-5 py-3 text-sm font-medium text-background transition-opacity hover:opacity-90"
+        >
+          View Resume
+        </Link>
       </div>
     </section>
   );
