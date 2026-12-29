@@ -67,17 +67,31 @@ function GlassSculpture({ reduceMotion }: { reduceMotion: boolean }) {
       <motion.div
         className="relative h-[144px] w-[144px] sm:h-[192px] sm:w-[192px]"
         style={{ transformStyle: "preserve-3d", perspective: "1100px" }}
-        animate={reduceMotion ? undefined : { rotateX: -22, rotateY: [28, 28, 388, 748] }}
-        transition={{ rotateY: { duration: 20, repeat: Infinity, ease: "linear" } }}
+        animate={reduceMotion ? undefined : { rotateX: -22, rotateY: [28, 388, 748] }}
+        transition={{ rotateY: { duration: 24, repeat: Infinity, ease: "linear" } }}
       >
         <div className="absolute left-1/2 top-1/2 h-0 w-0 [transform-style:preserve-3d]">
-          {[-1, 0, 1].flatMap((x) =>
-            [-1, 0, 1].flatMap((y) =>
-              [-1, 0, 1].map((z) => (
-                <Cubie key={`${x},${y},${z}`} x={x} y={y} z={z} />
-              )),
-            ),
-          )}
+          {[-1, 0, 1].map((x, layerIndex) => (
+            <motion.div
+              key={x}
+              className="absolute left-0 top-0 h-0 w-0 [transform-style:preserve-3d]"
+              style={{ transform: `translateX(${x * CUBE_OFFSET}px)`, transformOrigin: "center center" }}
+              animate={
+                reduceMotion
+                  ? undefined
+                  : solved
+                    ? { rotateY: 0 }
+                    : { rotateY: layerIndex === 0 ? [0, 90, 90, 0] : layerIndex === 1 ? [0, 0, -90, 0] : [0, -90, -90, 0] }
+              }
+              transition={{ duration: solved ? 0.9 : 5.2, delay: solved ? 0 : layerIndex * 0.28, ease: [0.65, 0, 0.35, 1] }}
+            >
+              {[-1, 0, 1].flatMap((y) =>
+                [-1, 0, 1].map((z) => (
+                  <Cubie key={`${y},${z}`} x={0} y={y} z={z} />
+                )),
+              )}
+            </motion.div>
+          ))}
         </div>
       </motion.div>
       <motion.div
