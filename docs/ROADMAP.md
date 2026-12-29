@@ -95,7 +95,7 @@ The project has one master roadmap. Phases describe outcomes; milestones and spr
 - Define typed TypeScript project data and ensure project case-study templates present the agreed overview and technical details.
 - Add appropriate loading, empty, and not-found page structures where needed for the core website.
 - Keep the existing route and content architecture unless a verified requirement demands a change.
-- Do not expand or implement the Labs and Blog sections during this phase; their existing repository code may remain untouched until Phase 5.
+- Do not expand or implement the Labs and Blog sections during this phase. Their routes and placeholder content are intentionally absent until Phase 5.
 
 **Exit criteria:**
 - Every required route exists.
@@ -214,7 +214,7 @@ The project has one master roadmap. Phases describe outcomes; milestones and spr
 - Add Labs navigation and homepage previews only at this stage.
 
 **Blog requirements:**
-- Keep `/blog` as a simple external-publication showcase. Do not create internal `/blog/[slug]` article pages or an MDX publishing system for Blog.
+- Keep `/blog` as a simple external-publication showcase. Do not create internal `/blog/[slug]` article pages or an internal publishing system for Blog.
 - Display articles as simple cards containing a preview image from the corresponding Medium or Substack article, the article title, an optional short description, and a clear Medium/Substack platform label.
 - Each card links directly to the original Medium or Substack article and opens it in a new tab using safe link attributes (`target="_blank"` and `rel="noopener noreferrer"`).
 - Do not add reading time, table of contents, tags, related-article systems, share buttons, or other blog-platform complexity.
@@ -297,7 +297,7 @@ The following repository progress has been observed:
 
 These merged changes are progress, not proof that the whole site is complete.
 
-**Current work:** Core-site cleanup and the approved project-content architecture migration are being implemented on focused feature branches. PR #4 (`feature/core-site-foundation`) remains a draft prerequisite; `feature/remove-mdx-project-content` is based on its current head.
+**Current work:** Core-site cleanup and the approved project-content architecture migration are being implemented on focused feature branches. PR #4 (`feature/core-site-foundation`) remains a draft prerequisite; the MDX-removal branch is based on its current head.
 
 **Verification status:** Local build and lint have not yet been run in this environment. They must pass before the changes are merged.
 
@@ -305,7 +305,7 @@ These merged changes are progress, not proof that the whole site is complete.
 
 ## 8. Scope guardrails
 
-- The approved content architecture uses typed TypeScript data modules. Do not reintroduce MDX or a content-processing pipeline. Other framework, hosting, and routing migrations still require an explicit, evidence-based decision.
+- This roadmap does not authorize a framework, hosting, routing, or content-architecture migration.
 - Visual design can change substantially; the underlying application architecture should not change without an explicit, evidence-based decision.
 - The palette is not permanently locked by the reference concepts.
 - DevOps Labs and Blog are deliberately deferred until Phase 5. Do not prioritize their implementation, redesign, or homepage previews while completing the core website.
