@@ -11,11 +11,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <section className="mx-auto max-w-4xl px-6 py-24 md:py-32">
-      <p className="font-mono text-sm text-muted-foreground">
-        About
-      </p>
-
-      <h1 className="mt-3 text-5xl font-semibold tracking-tight md:text-6xl">
+      <h1 className="text-5xl font-semibold tracking-tight md:text-6xl">
         Building toward a career in Cloud & DevOps.
       </h1>
 
