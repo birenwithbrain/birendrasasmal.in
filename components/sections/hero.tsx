@@ -1,108 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import React, { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowRight, UserRound } from "lucide-react";
 
-const CUBIE = 46;
-const CUBE_OFFSET = 48;
-
-function Cubie({ x, y, z }: { x: number; y: number; z: number }) {
-  const faceBase =
-    "absolute inset-0 overflow-hidden rounded-[4px] border border-cyan-200/80 bg-[#031521] shadow-[inset_0_0_14px_rgba(34,211,238,.22),0_0_9px_rgba(34,211,238,.28)]";
-  const facelet = (
-    <span className="absolute inset-[4px] rounded-[3px] border border-cyan-200/80 bg-[linear-gradient(145deg,rgba(103,232,249,.5),rgba(8,145,178,.24)_38%,rgba(1,12,23,.98))] shadow-[inset_0_0_14px_rgba(103,232,249,.28),0_0_12px_rgba(34,211,238,.25)]" />
-  );
-  return (
-    <div
-      className="absolute h-[46px] w-[46px] [transform-style:preserve-3d]"
-      style={{ transform: `translate3d(${x * CUBE_OFFSET - 23}px,${y * CUBE_OFFSET - 23}px,${z * CUBE_OFFSET - 23}px)` }}
-    >
-      {x === 1 && <div className={faceBase} style={{ transform: "translateX(24px) rotateY(90deg)" }}>{facelet}</div>}
-      {x === -1 && <div className={faceBase} style={{ transform: "translateX(-24px) rotateY(-90deg)" }}>{facelet}</div>}
-      {y === 1 && <div className={faceBase} style={{ transform: "translateY(-24px) rotateX(90deg)" }}>{facelet}</div>}
-      {y === -1 && <div className={faceBase} style={{ transform: "translateY(24px) rotateX(-90deg)" }}>{facelet}</div>}
-      {z === 1 && <div className={faceBase} style={{ transform: "translateZ(24px)" }}>{facelet}</div>}
-      {z === -1 && <div className={faceBase} style={{ transform: "translateZ(-24px) rotateY(180deg)" }}>{facelet}</div>}
-    </div>
-  );
-}
-
-function GlassSculpture({ reduceMotion }: { reduceMotion: boolean }) {
-  const [solved, setSolved] = useState(false);
-  const [phase, setPhase] = useState(0);
-
-  useEffect(() => {
-    if (reduceMotion) {
-      setSolved(true);
-      return;
-    }
-    const solve = window.setTimeout(() => setSolved(true), 5200);
-    const reset = window.setTimeout(() => {
-      setSolved(false);
-      setPhase((value) => value + 1);
-    }, 9500);
-    const loop = window.setInterval(() => {
-      setSolved(false);
-      setPhase((value) => value + 1);
-    }, 14500);
-    return () => {
-      window.clearTimeout(solve);
-      window.clearTimeout(reset);
-      window.clearInterval(loop);
-    };
-  }, [reduceMotion, phase]);
-
-  return (
-    <div className="relative mx-auto flex aspect-square w-full max-w-[620px] items-center justify-center" aria-hidden="true">
-      <div className="absolute inset-[8%] rounded-full bg-cyan-400/30 blur-[100px]" />
-      <div className="absolute inset-[20%] rounded-full bg-teal-300/25 blur-[70px]" />
-      <motion.div
-        className="relative h-[144px] w-[144px] sm:h-[192px] sm:w-[192px] [transform-style:preserve-3d]"
-        style={{ transformStyle: "preserve-3d", perspective: "1100px" }}
-        animate={reduceMotion ? undefined : { rotateX: -22, rotateY: [28, 388, 748] }}
-        transition={{ rotateY: { duration: 24, repeat: Infinity, ease: "linear" } }}
-      >
-        <div className="absolute left-1/2 top-1/2 h-0 w-0 [transform-style:preserve-3d]">
-          {[-1, 0, 1].map((x, layerIndex) => (
-            <motion.div
-              key={x}
-              className="absolute left-0 top-0 h-0 w-0 [transform-style:preserve-3d]"
-              style={{ transform: `translateX(${x * CUBE_OFFSET}px)`, transformOrigin: "center center" }}
-              animate={
-                reduceMotion
-                  ? undefined
-                  : solved
-                    ? { rotateY: 0 }
-                    : { rotateY: layerIndex === 0 ? [0, 90, 90, 0] : layerIndex === 1 ? [0, 0, -90, 0] : [0, -90, -90, 0] }
-              }
-              transition={{ duration: solved ? 0.9 : 5.2, delay: solved ? 0 : layerIndex * 0.28, ease: [0.65, 0, 0.35, 1] }}
-            >
-              {[-1, 0, 1].flatMap((y) =>
-                [-1, 0, 1].map((z) => (
-                  <Cubie key={`${y},${z}`} x={0} y={y} z={z} />
-                )),
-              )}
-            </motion.div>
-          ))}
-        </div>
-      </motion.div>
-      <motion.div
-        className="absolute inset-[7%] rounded-full border border-teal-200/20"
-        style={{ transform: "rotateX(68deg) rotateZ(22deg)" }}
-        animate={reduceMotion ? undefined : { rotateZ: [22, 382] }}
-        transition={{ duration: 16, repeat: Infinity, ease: "linear" }}
-      />
-      <div className="absolute right-[1%] top-[14%] rounded-full border border-cyan-100/20 bg-[#071522]/85 px-3 py-2 font-mono text-[9px] tracking-[0.2em] text-cyan-100/80 shadow-lg backdrop-blur-md">
-        {solved ? "SEQUENCE / SOLVED" : "SEQUENCE / ACTIVE"}
-      </div>
-      <div className="absolute bottom-[10%] left-[1%] rounded-full border border-white/10 bg-[#071522]/85 px-3 py-2 font-mono text-[9px] tracking-[0.2em] text-slate-300/80 shadow-lg backdrop-blur-md">
-        LIGHT / IN MOTION
-      </div>
-    </div>
-  );
-}
+const RubiksCube = dynamic(
+  () => import("./rubiks-cube").then((module) => module.RubiksCube),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="mx-auto aspect-square w-full max-w-[620px]" aria-hidden="true" />
+    ),
+  },
+);
 
 export function Hero() {
   const reduceMotion = useReducedMotion();
@@ -170,7 +81,7 @@ export function Hero() {
           transition={{ duration: 1, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
           className="relative min-h-0 lg:-ml-12"
         >
-          <GlassSculpture reduceMotion={Boolean(reduceMotion)} />
+          <RubiksCube reducedMotion={Boolean(reduceMotion)} />
         </motion.div>
       </div>
 
