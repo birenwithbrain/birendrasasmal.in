@@ -103,10 +103,11 @@ export function Hero() {
 
   return (
     <section className="relative isolate min-h-[min(850px,calc(100svh-4rem))] overflow-hidden bg-[#020a12] font-sans text-white">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_72%_48%,rgba(2,132,199,0.22),transparent_42%),radial-gradient(ellipse_at_42%_100%,rgba(3,105,161,0.2),transparent_42%)]" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[24%] bg-[linear-gradient(180deg,transparent,rgba(2,20,34,0.55)_45%,rgba(1,8,15,0.95))]" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-[12%] h-px bg-gradient-to-r from-transparent via-sky-400/35 to-transparent shadow-[0_0_35px_8px_rgba(14,165,233,0.12)]" />
-      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[15%] opacity-50 [background:repeating-linear-gradient(90deg,transparent_0,rgba(56,189,248,0.05)_1px,transparent_2px,transparent_90px)]" />
+      <div
+        className="pointer-events-none absolute inset-0 bg-[url('/images/hero-environment.svg')] bg-cover bg-center"
+        aria-hidden="true"
+      />
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#020a12]/25 via-transparent to-transparent" />
 
       <div className="relative mx-auto grid min-h-[min(850px,calc(100svh-4rem))] max-w-[1536px] items-center gap-0 px-6 pb-16 pt-12 sm:px-10 lg:grid-cols-[0.92fr_1.08fr] lg:px-20 lg:py-10">
         <motion.div
