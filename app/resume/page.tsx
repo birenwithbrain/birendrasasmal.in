@@ -4,6 +4,7 @@ export const metadata: Metadata = {
   title: "Resume | Birendra Sasmal",
   description:
     "View or download Birendra Sasmal's resume, covering education, technical skills, projects, and professional development.",
+  alternates: { canonical: "/resume" },
 };
 
 export default function ResumePage() {
