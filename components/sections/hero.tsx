@@ -5,32 +5,26 @@ import React, { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowRight, UserRound } from "lucide-react";
 
-const CUBIE = 48;
+const CUBIE = 46;
 const CUBE_OFFSET = 48;
 
 function Cubie({ x, y, z }: { x: number; y: number; z: number }) {
-  const face =
-    "absolute inset-0 overflow-hidden rounded-[3px] border border-cyan-200/90 bg-[#031521] shadow-[inset_0_0_12px_rgba(34,211,238,.24),0_0_8px_rgba(34,211,238,.3)]";
-  const tile = (
-    <>
-      <span className="absolute inset-[3px] rounded-[2px] border border-cyan-300/70 bg-gradient-to-br from-cyan-200/20 via-teal-500/10 to-[#010811]" />
-      <span className="absolute inset-0 bg-[radial-gradient(circle_at_35%_25%,rgba(165,243,252,.25),transparent_55%)]" />
-    </>
+  const faceBase =
+    "absolute inset-0 overflow-hidden rounded-[4px] border border-cyan-200/80 bg-[#031521] shadow-[inset_0_0_14px_rgba(34,211,238,.22),0_0_9px_rgba(34,211,238,.28)]";
+  const facelet = (
+    <span className="absolute inset-[4px] rounded-[3px] border border-cyan-200/80 bg-[linear-gradient(145deg,rgba(103,232,249,.5),rgba(8,145,178,.24)_38%,rgba(1,12,23,.98))] shadow-[inset_0_0_14px_rgba(103,232,249,.28),0_0_12px_rgba(34,211,238,.25)]" />
   );
-
   return (
     <div
-      className="absolute h-12 w-12 [transform-style:preserve-3d]"
-      style={{
-        transform: `translate3d(${x * CUBE_OFFSET}px,${y * CUBE_OFFSET}px,${z * CUBE_OFFSET}px)`,
-      }}
+      className="absolute h-[46px] w-[46px] [transform-style:preserve-3d]"
+      style={{ transform: `translate3d(${x * CUBE_OFFSET - 23}px,${y * CUBE_OFFSET - 23}px,${z * CUBE_OFFSET - 23}px)` }}
     >
-      <div className={face} style={{ transform: "translateZ(24px)" }}>{tile}</div>
-      <div className={face} style={{ transform: "rotateY(180deg) translateZ(24px)" }}>{tile}</div>
-      <div className={face} style={{ transform: "rotateY(90deg) translateZ(24px)" }}>{tile}</div>
-      <div className={face} style={{ transform: "rotateY(-90deg) translateZ(24px)" }}>{tile}</div>
-      <div className={face} style={{ transform: "rotateX(90deg) translateZ(24px)" }}>{tile}</div>
-      <div className={face} style={{ transform: "rotateX(-90deg) translateZ(24px)" }}>{tile}</div>
+      {x === 1 && <div className={faceBase} style={{ transform: "translateX(24px) rotateY(90deg)" }}>{facelet}</div>}
+      {x === -1 && <div className={faceBase} style={{ transform: "translateX(-24px) rotateY(-90deg)" }}>{facelet}</div>}
+      {y === 1 && <div className={faceBase} style={{ transform: "translateY(-24px) rotateX(90deg)" }}>{facelet}</div>}
+      {y === -1 && <div className={faceBase} style={{ transform: "translateY(24px) rotateX(-90deg)" }}>{facelet}</div>}
+      {z === 1 && <div className={faceBase} style={{ transform: "translateZ(24px)" }}>{facelet}</div>}
+      {z === -1 && <div className={faceBase} style={{ transform: "translateZ(-24px) rotateY(180deg)" }}>{facelet}</div>}
     </div>
   );
 }
@@ -65,7 +59,7 @@ function GlassSculpture({ reduceMotion }: { reduceMotion: boolean }) {
       <div className="absolute inset-[8%] rounded-full bg-cyan-400/30 blur-[100px]" />
       <div className="absolute inset-[20%] rounded-full bg-teal-300/25 blur-[70px]" />
       <motion.div
-        className="relative h-[144px] w-[144px] sm:h-[192px] sm:w-[192px]"
+        className="relative h-[144px] w-[144px] sm:h-[192px] sm:w-[192px] [transform-style:preserve-3d]"
         style={{ transformStyle: "preserve-3d", perspective: "1100px" }}
         animate={reduceMotion ? undefined : { rotateX: -22, rotateY: [28, 388, 748] }}
         transition={{ rotateY: { duration: 24, repeat: Infinity, ease: "linear" } }}
