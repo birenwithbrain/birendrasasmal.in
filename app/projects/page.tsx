@@ -13,9 +13,7 @@ export default function ProjectsPage() {
   return (
     <section className="mx-auto max-w-7xl px-6 py-24 md:py-32">
       <div className="max-w-3xl">
-        <p className="font-mono text-sm text-muted-foreground">Projects</p>
-
-        <h1 className="mt-3 text-5xl font-semibold tracking-tight md:text-6xl">
+        <h1 className="text-5xl font-semibold tracking-tight md:text-6xl">
           Things I&apos;ve built.
         </h1>
 
@@ -52,13 +50,6 @@ export default function ProjectsPage() {
 
             <p className="mt-4 text-sm leading-6 text-muted-foreground">
               {project.problem}
-            </p>
-
-            <p className="mt-4 text-xs font-medium uppercase tracking-wide text-muted-foreground">
-              My contribution
-            </p>
-            <p className="mt-1 text-sm leading-6">
-              {project.contribution[0]}
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2">
