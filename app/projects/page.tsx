@@ -19,8 +19,7 @@ export default function ProjectsPage() {
 
         <p className="mt-6 text-lg leading-8 text-muted-foreground">
           A selection of practical projects, experiments, and engineering work.
-          Each project explains the problem, my contribution, and the technology
-          behind it.
+          Each project highlights the idea and technology behind it.
         </p>
       </div>
 
