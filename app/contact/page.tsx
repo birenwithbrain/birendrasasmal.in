@@ -49,6 +49,13 @@ export default function ContactPage() {
         >
           Email Me
         </a>
+
+        <Link
+          href="/resume"
+          className="rounded-md border border-border px-5 py-3 text-sm font-medium transition-colors hover:bg-muted"
+        >
+          View Resume
+        </Link>
       </div>
     </section>
   );
