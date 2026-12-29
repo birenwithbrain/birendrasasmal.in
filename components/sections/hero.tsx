@@ -1,84 +1,28 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowRight, UserRound } from "lucide-react";
 
 function GlassSculpture({ reduceMotion }: { reduceMotion: boolean }) {
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[650px]" aria-hidden="true">
-      <div className="absolute inset-[12%] rounded-full bg-sky-500/20 blur-[100px]" />
-      <div className="absolute inset-[22%] rounded-full bg-cyan-300/10 blur-[65px]" />
-      <motion.svg
-        viewBox="0 0 620 620"
-        className="relative z-10 h-full w-full overflow-visible drop-shadow-[0_0_38px_rgba(14,165,233,0.2)]"
-        animate={reduceMotion ? undefined : { y: [0, -9, 0], rotate: [0, 1.2, 0] }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+      <motion.div
+        className="absolute inset-[5%]"
+        animate={reduceMotion ? undefined : { y: [0, -10, 0], rotate: [0, 1.5, 0], scale: [1, 1.015, 1] }}
+        transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
       >
-        <defs>
-          <linearGradient id="glass-front" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#dffaff" stopOpacity=".34" />
-            <stop offset=".42" stopColor="#38bdf8" stopOpacity=".12" />
-            <stop offset="1" stopColor="#075985" stopOpacity=".32" />
-          </linearGradient>
-          <linearGradient id="glass-side" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#0c4a6e" stopOpacity=".55" />
-            <stop offset=".5" stopColor="#020617" stopOpacity=".88" />
-            <stop offset="1" stopColor="#38bdf8" stopOpacity=".32" />
-          </linearGradient>
-          <linearGradient id="glass-top" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#bae6fd" stopOpacity=".52" />
-            <stop offset=".55" stopColor="#0c4a6e" stopOpacity=".24" />
-            <stop offset="1" stopColor="#020617" stopOpacity=".75" />
-          </linearGradient>
-          <linearGradient id="orbit-line" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#38bdf8" stopOpacity="0" />
-            <stop offset=".48" stopColor="#7dd3fc" />
-            <stop offset="1" stopColor="#0ea5e9" stopOpacity="0" />
-          </linearGradient>
-          <filter id="blue-glow" x="-100%" y="-100%" width="300%" height="300%">
-            <feGaussianBlur stdDeviation="5" result="blur" />
-            <feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge>
-          </filter>
-        </defs>
-
-        {/* Interlocking faceted glass ribbons */}
-        <g stroke="#7dd3fc" strokeOpacity=".72" strokeWidth="1.35" strokeLinejoin="round">
-          <path d="M190 105 315 45 445 150 426 284 301 345 170 252Z" fill="url(#glass-top)" />
-          <path d="M190 105 315 45 282 182 170 252Z" fill="url(#glass-front)" />
-          <path d="M315 45 445 150 426 284 282 182Z" fill="url(#glass-side)" />
-          <path d="M190 105 282 182 170 252 135 365 70 300 82 175Z" fill="url(#glass-side)" />
-          <path d="M282 182 426 284 510 395 384 468 250 375 170 252Z" fill="url(#glass-front)" />
-          <path d="M426 284 510 395 384 468 384 342Z" fill="url(#glass-side)" />
-          <path d="M170 252 250 375 205 500 82 415 70 300Z" fill="url(#glass-front)" />
-          <path d="M250 375 384 468 384 555 252 510 205 500Z" fill="url(#glass-side)" />
-          <path d="M205 500 252 510 384 555 320 590 185 535Z" fill="url(#glass-top)" />
-          <path d="M250 375 384 342 510 395 384 468Z" fill="url(#glass-top)" />
-          <path d="M170 252 282 182 426 284 384 342 250 375Z" fill="url(#glass-side)" />
-          <path d="M82 415 205 500 185 535 70 455Z" fill="url(#glass-side)" />
-        </g>
-
-        {/* Facet highlights and internal reflections */}
-        <g fill="none" stroke="#bae6fd" strokeOpacity=".55" strokeWidth="1">
-          <path d="m190 105 92 77 33-137M315 45l-33 137 144 102M170 252l112-70 144 102M250 375l134-33 126 53M205 500l45-125 134 93M82 415l123 85 45-125M384 468l-2 87M70 300l100-48 80 123" />
-          <path d="m135 365 115 10 134 93m-214-216 35 113 80 10" strokeOpacity=".28" />
-        </g>
-        <path d="M190 105 315 45 282 182 170 252 250 375 384 468" fill="none" stroke="#e0f2fe" strokeOpacity=".65" strokeWidth="2" />
-        <path d="M82 415 205 500 252 510 384 555" fill="none" stroke="#38bdf8" strokeOpacity=".7" strokeWidth="2" filter="url(#blue-glow)" />
-
-        {/* Orbital light trails */}
-        <g fill="none" stroke="url(#orbit-line)" strokeWidth="1.7">
-          <ellipse cx="310" cy="310" rx="285" ry="108" transform="rotate(-24 310 310)" />
-          <ellipse cx="310" cy="310" rx="240" ry="145" transform="rotate(32 310 310)" strokeOpacity=".35" />
-        </g>
-        <g filter="url(#blue-glow)">
-          <circle cx="70" cy="410" r="6" fill="#7dd3fc" />
-          <circle cx="70" cy="410" r="12" fill="none" stroke="#38bdf8" strokeOpacity=".5" />
-          <circle cx="532" cy="220" r="6" fill="#7dd3fc" />
-          <circle cx="532" cy="220" r="12" fill="none" stroke="#38bdf8" strokeOpacity=".45" />
-          <circle cx="450" cy="105" r="4" fill="#bae6fd" />
-        </g>
-      </motion.svg>
+        <div className="absolute inset-[12%] rounded-full bg-cyan-400/25 blur-[85px]" />
+        <Image
+          src="/images/hero-glass-sculpture.png"
+          alt=""
+          fill
+          priority
+          sizes="(max-width: 768px) 90vw, 48vw"
+          className="object-contain drop-shadow-[0_0_42px_rgba(14,165,233,0.32)]"
+        />
+      </motion.div>
 
       <motion.div
         className="absolute right-[1%] top-[14%] rounded-full border border-cyan-100/20 bg-[#071522]/80 px-3 py-2 font-mono text-[9px] tracking-[0.2em] text-cyan-100/80 shadow-lg backdrop-blur-md"
@@ -104,7 +48,7 @@ export function Hero() {
   return (
     <section className="relative isolate min-h-[min(850px,calc(100svh-4rem))] overflow-hidden bg-[#020a12] font-sans text-white">
       <div
-        className="pointer-events-none absolute inset-0 bg-[url('/images/hero-environment.svg')] bg-cover bg-center"
+        className="pointer-events-none absolute inset-0 bg-[url('/images/hero-background.webp')] bg-cover bg-center"
         aria-hidden="true"
       />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#020a12]/25 via-transparent to-transparent" />
