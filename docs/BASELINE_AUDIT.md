@@ -163,3 +163,26 @@ Exclusions:
 ---
 
 **Audit conclusion:** The core site has a sound structural foundation. The next work should close content and real-world verification gaps before the visual transformation begins.
+
+
+## 10. Verification addendum — 2026-12-30
+
+This addendum records later implementation and owner verification. It does not rewrite the historical repository baseline above, which was audited at commit `69fa05316a272f6f3725930e6c3a04a5b232ac39`.
+
+### Changes since the baseline commit
+
+- PR #9 added centralized typed certification data and credential links.
+- PR #10 added two evidence-backed projects: AWS Path-Based Routing with Application Load Balancer, and Automated, Cost-Optimized AWS Logging Pipeline.
+- PR #11 added mobile bottom navigation.
+- PR #12 added metadataBase, canonical URLs, Open Graph/Twitter metadata, sitemap, and robots routes.
+- PR #13 added Resume links to About and Contact, refined responsive placement, removed redundant eyebrow labels, and removed the “My Contribution” section from project cards.
+
+### Owner-reported verification
+
+The owner confirmed that projects and certifications are present, resume viewing and downloading work, contact links work, and mobile navigation works. The owner also completed the final mobile smoke check and reported no visible layout or navigation issues. Lint and production build were reported successful after the latest implementation changes.
+
+These are owner-reported checks, not independently executed tests. They do not constitute a comprehensive accessibility or cross-browser audit.
+
+### Deployment boundary
+
+The live custom domain remains on the temporary Cloudflare Pages project by deliberate decision. The main repository is not to be connected to Cloudflare Pages or assigned the production custom domain until Phase 6. The current temporary deployment must remain untouched in the meantime.
