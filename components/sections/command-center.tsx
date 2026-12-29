@@ -1,12 +1,10 @@
-import { getAllContent } from "@/lib/mdx";
+import { projects } from "@/data/projects";
 
 export function CommandCenter() {
-  const projectCount = getAllContent("projects").length;
-
   const snapshot = [
     {
-      label: "Published projects",
-      value: String(projectCount),
+      label: "Projects",
+      value: String(projects.length),
       detail: "Project case studies in this portfolio",
     },
     {
