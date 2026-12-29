@@ -8,9 +8,9 @@ export function Footer() {
           © {new Date().getFullYear()} Birendra Sasmal. All rights reserved.
         </p>
 
-        <div className="flex items-center gap-5">
+        <nav aria-label="Social links" className="flex items-center gap-5">
           <Link
-            href="https://github.com"
+            href="https://github.com/birenwithbrain/"
             target="_blank"
             rel="noopener noreferrer"
             className="text-sm text-muted-foreground transition-colors hover:text-foreground"
@@ -19,14 +19,14 @@ export function Footer() {
           </Link>
 
           <Link
-            href="https://linkedin.com"
+            href="https://www.linkedin.com/in/birendra-sasmal/"
             target="_blank"
             rel="noopener noreferrer"
             className="text-sm text-muted-foreground transition-colors hover:text-foreground"
           >
             LinkedIn
           </Link>
-        </div>
+        </nav>
       </div>
     </footer>
   );

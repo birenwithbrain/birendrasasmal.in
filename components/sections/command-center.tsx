@@ -1,50 +1,59 @@
-const stats = [
-  {
-    label: "Projects",
-    value: "0",
-  },
-  {
-    label: "AWS Labs",
-    value: "0",
-  },
-  {
-    label: "Articles",
-    value: "0",
-  },
-  {
-    label: "Certifications",
-    value: "0",
-  },
-];
+import { projects } from "@/data/projects";
 
 export function CommandCenter() {
+  const snapshot = [
+    {
+      label: "Projects",
+      value: String(projects.length),
+      detail: "Project case studies in this portfolio",
+    },
+    {
+      label: "Primary focus",
+      value: "Cloud & DevOps",
+      detail: "Infrastructure, automation, and reliability",
+    },
+    {
+      label: "Current toolkit",
+      value: "AWS · Linux",
+      detail: "Cloud foundations and systems",
+    },
+  ];
+
   return (
-    <section className="mx-auto max-w-7xl px-6 py-16">
+    <section
+      aria-labelledby="command-center-title"
+      className="mx-auto max-w-7xl px-6 py-16"
+    >
       <div className="mb-8">
         <p className="font-mono text-sm text-muted-foreground">
-          DevOps Command Center
+          Portfolio Snapshot
         </p>
 
-        <h2 className="mt-2 text-3xl font-semibold tracking-tight">
-          Building in public.
+        <h2
+          id="command-center-title"
+          className="mt-2 text-3xl font-semibold tracking-tight"
+        >
+          Building through practice.
         </h2>
 
         <p className="mt-3 max-w-2xl text-muted-foreground">
-          A live snapshot of my engineering journey, projects, labs, and
-          continuous learning.
+          A grounded overview of the work and technical areas represented on
+          this site.
         </p>
       </div>
 
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {stats.map((stat) => (
+      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {snapshot.map((item) => (
           <div
-            key={stat.label}
+            key={item.label}
             className="rounded-xl border border-border bg-card p-6"
           >
-            <p className="text-sm text-muted-foreground">{stat.label}</p>
-
-            <p className="mt-3 text-4xl font-semibold tracking-tight">
-              {stat.value}
+            <p className="text-sm text-muted-foreground">{item.label}</p>
+            <p className="mt-3 text-2xl font-semibold tracking-tight">
+              {item.value}
+            </p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              {item.detail}
             </p>
           </div>
         ))}

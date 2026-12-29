@@ -1,23 +1,20 @@
 import Link from "next/link";
-import { getAllContent } from "@/lib/mdx";
-
-const projects = getAllContent("projects");
+import { projects } from "@/data/projects";
 
 export default function ProjectsPage() {
   return (
     <section className="mx-auto max-w-7xl px-6 py-24 md:py-32">
       <div className="max-w-3xl">
-        <p className="font-mono text-sm text-muted-foreground">
-          Projects
-        </p>
+        <p className="font-mono text-sm text-muted-foreground">Projects</p>
 
         <h1 className="mt-3 text-5xl font-semibold tracking-tight md:text-6xl">
           Things I&apos;ve built.
         </h1>
 
         <p className="mt-6 text-lg leading-8 text-muted-foreground">
-          Practical projects where I apply cloud, DevOps, networking, and
-          software engineering concepts.
+          A selection of practical projects, experiments, and engineering work.
+          Each project explains the problem, my contribution, and the technology
+          behind it.
         </p>
       </div>
 
@@ -26,41 +23,49 @@ export default function ProjectsPage() {
           <Link
             key={project.slug}
             href={`/projects/${project.slug}`}
-            className="rounded-xl border border-border bg-card p-6 transition-colors hover:bg-muted"
+            className="group rounded-xl border border-border bg-card p-6 transition-colors hover:bg-muted"
           >
             <div className="flex items-center justify-between gap-3">
               <p className="font-mono text-xs text-muted-foreground">
-                {project.frontmatter.category}
+                {project.category}
               </p>
-
-              {project.frontmatter.status ? (
-                <span className="rounded-md border border-border px-2 py-1 text-xs text-muted-foreground">
-                  {project.frontmatter.status}
-                </span>
-              ) : null}
+              <span className="rounded-md border border-border px-2 py-1 text-xs text-muted-foreground">
+                {project.status}
+              </span>
             </div>
 
             <h2 className="mt-3 text-xl font-semibold tracking-tight">
-              {project.frontmatter.title}
+              {project.title}
             </h2>
 
+            <p className="mt-2 text-sm font-medium text-muted-foreground">
+              {project.tagline}
+            </p>
+
             <p className="mt-4 text-sm leading-6 text-muted-foreground">
-              {project.frontmatter.description}
+              {project.problem}
+            </p>
+
+            <p className="mt-4 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+              My contribution
+            </p>
+            <p className="mt-1 text-sm leading-6">
+              {project.contribution[0]}
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2">
-              {project.frontmatter.tags.map((tag) => (
+              {project.technologies.map((technology) => (
                 <span
-                  key={tag}
+                  key={technology}
                   className="rounded-md border border-border px-2 py-1 text-xs text-muted-foreground"
                 >
-                  {tag}
+                  {technology}
                 </span>
               ))}
             </div>
 
             <p className="mt-6 text-sm font-medium">
-              View case study →
+              Explore case study <span aria-hidden="true">→</span>
             </p>
           </Link>
         ))}

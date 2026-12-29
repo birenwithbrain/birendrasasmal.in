@@ -14,26 +14,25 @@ export default function ResumePage() {
           A concise overview of my education, projects, technical skills,
           certifications, and experience.
         </p>
-      </div>
 
-      {/* ADD THE RESUME ACTIONS AFTER THE INTRO ABOVE */}
-      <div className="mt-10 flex flex-wrap gap-4">
-        <a
-          href="/resume.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="rounded-md bg-foreground px-5 py-3 text-sm font-medium text-background transition-opacity hover:opacity-90"
-        >
-          View Resume
-        </a>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <a
+            href="/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex rounded-md bg-primary px-5 py-3 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90"
+          >
+            View resume
+          </a>
 
-        <a
-          href="/resume.pdf"
-          download
-          className="rounded-md border border-border px-5 py-3 text-sm font-medium transition-colors hover:bg-muted"
-        >
-          Download PDF
-        </a>
+          <a
+            href="/resume.pdf"
+            download="Birendra-Sasmal-Resume.pdf"
+            className="inline-flex rounded-md border border-border px-5 py-3 text-sm font-medium transition-colors hover:bg-muted"
+          >
+            Download PDF
+          </a>
+        </div>
       </div>
     </section>
   );
