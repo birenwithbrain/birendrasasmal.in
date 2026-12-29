@@ -16,10 +16,6 @@ export default function Home() {
     <>
       <section className="mx-auto max-w-7xl px-6 py-24 md:py-32">
         <div className="max-w-4xl">
-          <p className="mb-6 font-mono text-sm text-muted-foreground">
-            Cloud • DevOps • Automation
-          </p>
-
           <h1 className="text-5xl font-semibold tracking-tight md:text-7xl">
             Birendra Sasmal
           </h1>
