@@ -305,7 +305,7 @@ These merged changes are progress, not proof that the whole site is complete.
 
 ## 8. Scope guardrails
 
-- This roadmap does not authorize a framework, hosting, routing, or content-architecture migration.
+- The approved content architecture uses typed TypeScript data modules. Do not reintroduce MDX or a content-processing pipeline. Other framework, hosting, and routing migrations still require an explicit, evidence-based decision.
 - Visual design can change substantially; the underlying application architecture should not change without an explicit, evidence-based decision.
 - The palette is not permanently locked by the reference concepts.
 - DevOps Labs and Blog are deliberately deferred until Phase 5. Do not prioritize their implementation, redesign, or homepage previews while completing the core website.
