@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Contact | Birendra Sasmal",
   description:
     "Get in touch with Birendra Sasmal about cloud and DevOps projects, collaboration, engineering opportunities, or technical discussions.",
+  alternates: { canonical: "/contact" },
 };
 
 export default function ContactPage() {

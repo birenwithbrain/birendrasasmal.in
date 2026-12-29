@@ -8,6 +8,7 @@ export const metadata: Metadata = {
   title: "Birendra Sasmal | Cloud & DevOps Engineer",
   description:
     "Explore the portfolio of Birendra Sasmal, featuring cloud infrastructure, DevOps projects, automation experiments, and hands-on engineering work.",
+  alternates: { canonical: "/" },
 };
 
 export default function Home() {
