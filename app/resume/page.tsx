@@ -14,25 +14,17 @@ export default function ResumePage() {
           A concise overview of my education, projects, technical skills,
           certifications, and experience.
         </p>
-      </div>
 
-      {/* ADD THE RESUME ACTIONS AFTER THE INTRO ABOVE */}
-      <div className="mt-10 flex flex-wrap gap-4">
-        <a
-          href="/resume.pdf"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="rounded-md bg-foreground px-5 py-3 text-sm font-medium text-background transition-opacity hover:opacity-90"
-        >
-          View Resume
-        </a>
+        <p className="mt-6 text-sm leading-7 text-muted-foreground">
+          The downloadable resume will be available here soon. In the meantime,
+          please use the contact page to request a copy.
+        </p>
 
         <a
-          href="/resume.pdf"
-          download
-          className="rounded-md border border-border px-5 py-3 text-sm font-medium transition-colors hover:bg-muted"
+          href="/contact"
+          className="mt-8 inline-flex rounded-md border border-border px-5 py-3 text-sm font-medium transition-colors hover:bg-muted"
         >
-          Download PDF
+          Contact me
         </a>
       </div>
     </section>
