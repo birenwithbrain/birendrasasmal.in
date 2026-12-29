@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "About | Birendra Sasmal",
+  description:
+    "Learn about Birendra Sasmal's focus on cloud infrastructure, DevOps, automation, and practical engineering through hands-on projects.",
+};
+
 export default function AboutPage() {
   return (
     <section className="mx-auto max-w-4xl px-6 py-24 md:py-32">

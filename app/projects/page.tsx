@@ -1,5 +1,12 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { projects } from "@/data/projects";
+
+export const metadata: Metadata = {
+  title: "Projects | Birendra Sasmal",
+  description:
+    "Browse cloud, DevOps, automation, and software projects by Birendra Sasmal, including technical details and individual project case studies.",
+};
 
 export default function ProjectsPage() {
   return (

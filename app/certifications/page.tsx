@@ -1,3 +1,11 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Certifications | Birendra Sasmal",
+  description:
+    "View verified professional certifications and credentials published by Birendra Sasmal.",
+};
+
 export default function CertificationsPage() {
   return (
     <section className="mx-auto max-w-6xl px-6 py-24 md:py-32">

@@ -1,4 +1,11 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+
+export const metadata: Metadata = {
+  title: "Contact | Birendra Sasmal",
+  description:
+    "Get in touch with Birendra Sasmal about cloud and DevOps projects, collaboration, engineering opportunities, or technical discussions.",
+};
 
 export default function ContactPage() {
   return (
@@ -16,7 +23,6 @@ export default function ContactPage() {
         simply talking about cloud and DevOps, feel free to reach out.
       </p>
 
-      {/* ADD THE CONTACT LINKS AFTER THE INTRO ABOVE */}
       <div className="mt-10 flex flex-wrap gap-4">
         <Link
           href="https://github.com/birenwithbrain/"

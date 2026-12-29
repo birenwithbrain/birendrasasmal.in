@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProjectBySlug, projects } from "@/data/projects";
@@ -5,6 +6,27 @@ import type { Project } from "@/types/project";
 
 export function generateStaticParams() {
   return projects.map((project) => ({ slug: project.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProjectBySlug(slug);
+
+  if (!project) {
+    return {
+      title: "Project Not Found | Birendra Sasmal",
+      description: "The requested project could not be found.",
+    };
+  }
+
+  return {
+    title: `${project.title} | Projects | Birendra Sasmal`,
+    description: project.description,
+  };
 }
 
 function DetailList({
