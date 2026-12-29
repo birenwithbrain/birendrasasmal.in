@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "Projects | Birendra Sasmal",
   description:
     "Browse cloud, DevOps, automation, and software projects by Birendra Sasmal, including technical details and individual project case studies.",
+  alternates: { canonical: "/projects" },
 };
 
 export default function ProjectsPage() {
