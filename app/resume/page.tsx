@@ -11,11 +11,7 @@ export default function ResumePage() {
   return (
     <section className="mx-auto max-w-5xl px-6 py-24 md:py-32">
       <div className="max-w-3xl">
-        <p className="font-mono text-sm text-muted-foreground">
-          Resume
-        </p>
-
-        <h1 className="mt-3 text-5xl font-semibold tracking-tight md:text-6xl">
+        <h1 className="text-5xl font-semibold tracking-tight md:text-6xl">
           My professional journey.
         </h1>
 
