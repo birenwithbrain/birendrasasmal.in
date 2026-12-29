@@ -2,7 +2,7 @@
 
 **Project:** [birendrasasmal.in](https://birendrasasmal.in)  
 **Repository:** `birenwithbrain/birendrasasmal.in`  
-**Roadmap version:** 1.1  
+**Roadmap version:** 1.2  
 **Last updated:** 2026-12-29  
 **Status:** Active
 
@@ -40,7 +40,7 @@ The visual redesign does not authorize an architecture change.
 | Styling | Tailwind CSS |
 | Components | shadcn/ui |
 | Icons | Lucide React |
-| Content | MDX |
+| Content | Typed TypeScript data modules |
 | Animation | Use the existing animation capability where appropriate; evaluate additions deliberately |
 | Hosting | Cloudflare Pages |
 | DNS | Cloudflare DNS |
@@ -92,10 +92,10 @@ The project has one master roadmap. Phases describe outcomes; milestones and spr
 - Complete the page and section structure for every core website route listed above.
 - Complete shared site layout, navigation, and footer for the core website.
 - Establish reusable page and content presentation boundaries.
-- Ensure project MDX content and project case-study templates have the required structure.
+- Define typed TypeScript project data and ensure project case-study templates present the agreed overview and technical details.
 - Add appropriate loading, empty, and not-found page structures where needed for the core website.
 - Keep the existing route and content architecture unless a verified requirement demands a change.
-- Do not expand or implement the Labs and Blog sections during this phase; their existing repository code may remain untouched until Phase 5.
+- Do not expand or implement the Labs and Blog sections during this phase. Their routes and placeholder content are intentionally absent until Phase 5.
 
 **Exit criteria:**
 - Every required route exists.
@@ -108,7 +108,7 @@ The project has one master roadmap. Phases describe outcomes; milestones and spr
 **Purpose:** Make the website work correctly before the visual transformation.
 
 **Work:**
-- Verify MDX retrieval, metadata, listing, and detail rendering for projects.
+- Verify typed project data, metadata, listing, and detail rendering for projects.
 - Make core homepage previews derive from their actual content sources. Labs and Blog previews are deferred until Phase 5.
 - Make Command Center metrics data-driven and evidence-based; do not display Labs or article counts as completed achievements before those sections are implemented and populated.
 - Complete certification data and certificate links where available.
@@ -208,12 +208,13 @@ The project has one master roadmap. Phases describe outcomes; milestones and spr
 
 **DevOps Labs requirements:**
 - Add `/labs` as the Labs listing page and `/labs/[slug]` for individual lab details.
+- Store structured lab content in typed TypeScript data modules; do not introduce an MDX pipeline.
 - Present each lab using the agreed knowledge-base structure: theory, architecture diagram, AWS services used, implementation steps, commands, troubleshooting, lessons learned, and references.
 - Use real, completed lab work and supporting evidence. Do not present planned or incomplete experiments as completed labs.
 - Add Labs navigation and homepage previews only at this stage.
 
 **Blog requirements:**
-- Keep `/blog` as a simple external-publication showcase. Do not create internal `/blog/[slug]` article pages or an MDX publishing system for Blog.
+- Keep `/blog` as a simple external-publication showcase. Do not create internal `/blog/[slug]` article pages or an internal publishing system for Blog.
 - Display articles as simple cards containing a preview image from the corresponding Medium or Substack article, the article title, an optional short description, and a clear Medium/Substack platform label.
 - Each card links directly to the original Medium or Substack article and opens it in a new tab using safe link attributes (`target="_blank"` and `rel="noopener noreferrer"`).
 - Do not add reading time, table of contents, tags, related-article systems, share buttons, or other blog-platform complexity.
@@ -292,24 +293,24 @@ The following repository progress has been observed:
 - PR #1 — DevOps Labs made MDX-driven: merged.
 - PR #2 — Projects made MDX-driven: merged.
 - PR #3 — Homepage lab and article previews made MDX-driven: merged.
-- The project uses Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui, MDX, and the existing Cloudflare Pages deployment direction.
+- The project uses Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui, typed TypeScript project data, and the existing Cloudflare Pages deployment direction.
 
 These merged changes are progress, not proof that the whole site is complete.
 
-**Current phase:** Phase 0 — Baseline audit.
+**Current work:** PR #6 (final MDX cleanup) has been merged into PR #5's branch. PR #5 contains the typed TypeScript project-data migration and is ready for integration into PR #4 (`feature/core-site-foundation`).
 
-**Next sprint:** Inspect the latest `develop` branch, run build and lint, verify all required routes and core user journeys, and produce a prioritized gap analysis. No unrelated code changes during this audit.
+**Verification status:** On the combined MDX-cleanup branch, `npm ci`, `npm run lint`, and `npm run build` completed successfully. The build generated the core static routes and the three project detail pages. GitHub currently reports no automated checks for these PRs; the successful local checks are the available verification evidence.
 
-The Phase 0 audit results must update this checkpoint before Phase 1 sprint scope is finalized.
+**Next checkpoint:** Integrate the MDX-free project architecture into the core-site foundation, verify the merged branch, then merge the completed core foundation into `develop`.
 
 ## 8. Scope guardrails
 
-- This roadmap does not authorize a framework, hosting, routing, or content-architecture migration.
+- The approved content architecture uses typed TypeScript data modules. Do not reintroduce MDX or a content-processing pipeline. Other framework, hosting, and routing migrations still require an explicit, evidence-based decision.
 - Visual design can change substantially; the underlying application architecture should not change without an explicit, evidence-based decision.
 - The palette is not permanently locked by the reference concepts.
 - DevOps Labs and Blog are deliberately deferred until Phase 5. Do not prioritize their implementation, redesign, or homepage previews while completing the core website.
 - Blog is an external-publication showcase, not an internal publishing platform. Its cards link to Medium or Substack articles in a new tab.
-- Existing Labs and Blog code may remain in the repository until Phase 5; this scope change does not require premature deletion or refactoring.
+- Labs and Blog routes and their placeholder MDX content are removed from the active application until Phase 5. Reintroduce Labs using typed TypeScript data and Blog as external Medium/Substack links when that phase begins.
 - Use inspiration resources extensively but selectively; adapt components to the portfolio rather than assembling a disconnected effects showcase.
 - Do not add speculative Version 2 or Version 3 features to the Version 1 scope without an explicit scope decision.
 

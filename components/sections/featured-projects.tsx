@@ -1,9 +1,7 @@
 import Link from "next/link";
-import { getAllContent } from "@/lib/mdx";
+import { getFeaturedProjects } from "@/data/projects";
 
-const projects = getAllContent("projects")
-  .filter((project) => project.frontmatter.featured)
-  .slice(0, 3);
+const projects = getFeaturedProjects(3);
 
 export function FeaturedProjects() {
   return (
@@ -18,8 +16,8 @@ export function FeaturedProjects() {
         </h2>
 
         <p className="mt-3 max-w-2xl text-muted-foreground">
-          A selection of projects where I apply what I learn to real
-          engineering problems.
+          A quick look at the problems I&apos;m exploring and the tools I use
+          to build solutions.
         </p>
       </div>
 
@@ -32,37 +30,38 @@ export function FeaturedProjects() {
           >
             <div className="flex items-center justify-between gap-3">
               <p className="font-mono text-xs text-muted-foreground">
-                {project.frontmatter.category}
+                {project.category}
               </p>
-
-              {project.frontmatter.status ? (
-                <span className="rounded-md border border-border px-2 py-1 text-xs text-muted-foreground">
-                  {project.frontmatter.status}
-                </span>
-              ) : null}
+              <span className="rounded-md border border-border px-2 py-1 text-xs text-muted-foreground">
+                {project.status}
+              </span>
             </div>
 
             <h3 className="mt-3 text-xl font-semibold tracking-tight">
-              {project.frontmatter.title}
+              {project.title}
             </h3>
 
+            <p className="mt-2 text-sm font-medium text-muted-foreground">
+              {project.tagline}
+            </p>
+
             <p className="mt-3 text-sm leading-6 text-muted-foreground">
-              {project.frontmatter.description}
+              {project.problem}
             </p>
 
             <div className="mt-6 flex flex-wrap gap-2">
-              {project.frontmatter.tags.map((tag) => (
+              {project.technologies.slice(0, 5).map((technology) => (
                 <span
-                  key={tag}
+                  key={technology}
                   className="rounded-md border border-border px-2 py-1 text-xs text-muted-foreground"
                 >
-                  {tag}
+                  {technology}
                 </span>
               ))}
             </div>
 
             <p className="mt-6 text-sm font-medium">
-              View project →
+              View project <span aria-hidden="true">→</span>
             </p>
           </Link>
         ))}
