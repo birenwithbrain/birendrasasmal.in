@@ -286,23 +286,40 @@ The design track may produce research, references, and documentation during this
 - Do not merge work that has not met its stated verification requirements.
 - Keep this roadmap updated when milestones are completed or scope changes are explicitly approved.
 
-## 7. Current checkpoint — 2026-12-29
+## 7. Current checkpoint — 2026-12-30
 
-The following repository progress has been observed:
+The core portfolio foundation and the initial metadata cleanup are now integrated into `develop`.
 
-- PR #1 — DevOps Labs made MDX-driven: merged.
-- PR #2 — Projects made MDX-driven: merged.
-- PR #3 — Homepage lab and article previews made MDX-driven: merged.
-- The project uses Next.js App Router, TypeScript, Tailwind CSS, shadcn/ui, typed TypeScript project data, and the existing Cloudflare Pages deployment direction.
+**Merged implementation:**
+- PR #1–#3: early MDX-based Labs, Projects, and homepage previews were merged during development.
+- PR #4: core portfolio foundation merged, including the seven core routes, shared layout, mobile navigation, truthful Command Center content, certification empty state, corrected social links, and resume PDF actions.
+- PR #5 and #6: migrated project content to typed TypeScript data and removed the MDX pipeline and deferred Labs/Blog remnants.
+- PR #7: added page-specific metadata, dynamic project metadata, removed the unused placeholder MDX article, and removed a stale Contact TODO.
+- Current `develop` HEAD: `69fa05316a272f6f3725930e6c3a04a5b232ac39`.
 
-These merged changes are progress, not proof that the whole site is complete.
+**Baseline audit:** See [`docs/BASELINE_AUDIT.md`](./BASELINE_AUDIT.md). The repository confirms the seven required core route files, typed project data for three projects, shared navigation/footer, a resume PDF asset, and page-level metadata. The user reports that lint and production build checks passed after PR #7.
 
-**Current work:** PR #6 (final MDX cleanup) has been merged into PR #5's branch. PR #5 contains the typed TypeScript project-data migration and is ready for integration into PR #4 (`feature/core-site-foundation`).
+**Outstanding verification and gaps:**
+- Browser-level route, mobile navigation, resume PDF, external-link, and invalid-slug checks have not been independently observed in this audit.
+- The Certifications page currently displays an honest empty state. Reconcile it with credentials listed on the public LinkedIn profile before deciding what to publish.
+- The Projects data currently contains three entries. Review other completed work and select only evidence-backed projects suitable for the core Projects section; do not move deferred Labs into the site early.
+- SEO still needs a production pass for metadataBase/canonical URLs, Open Graph/Twitter previews, sitemap, and robots directives.
+- No automated test suite or test script is present. GitHub Actions checks were not observed for the recent PRs.
+- Cloudflare Pages deployment settings, custom-domain/DNS behaviour, and Cloudflare Web Analytics injection remain external checks; repository files alone do not prove these are configured.
+- Accessibility and responsive behaviour require browser testing. A skip-to-content link is not currently present.
+- The mono font token references the disabled Geist variable. Geist remains disabled as intended; resolve the fallback/token mismatch deliberately rather than re-enabling Geist.
+- The current CSS defines light and dark token sets, but the root layout does not activate the `.dark` class. The dark-mode-first visual direction belongs in the approved visual-design work, not an unplanned redesign during this audit.
 
-**Verification status:** On the combined MDX-cleanup branch, `npm ci`, `npm run lint`, and `npm run build` completed successfully. The build generated the core static routes and the three project detail pages. GitHub currently reports no automated checks for these PRs; the successful local checks are the available verification evidence.
+**Phase status:**
+- Phase 0 — Baseline audit: repository inspection and gap mapping documented; production/browser checks remain explicitly unverified.
+- Phase 1 — Core website structure: route and shared-layout structure is present in the repository.
+- Phase 2 — Core functionality: partially verified; the outstanding items above must be resolved or explicitly accepted.
+- Phase 3 — Design preparation: selected hybrid direction remains the approved direction; no visual implementation is authorized by this audit.
+- Phase 4 — Visual transformation and Phase 5 — Labs/Blog remain gated by the roadmap prerequisites.
+- Phase 6 — Production release checks remain outstanding.
 
-**Next checkpoint:** Integrate the MDX-free project architecture into the core-site foundation, verify the merged branch, then merge the completed core foundation into `develop`.
-
+**Next checkpoint:** Complete the remaining Phase 2 content and browser-verification work before beginning visual implementation. Keep Labs and Blog deferred until Phase 5.
+  
 ## 8. Scope guardrails
 
 - The approved content architecture uses typed TypeScript data modules. Do not reintroduce MDX or a content-processing pipeline. Other framework, hosting, and routing migrations still require an explicit, evidence-based decision.
