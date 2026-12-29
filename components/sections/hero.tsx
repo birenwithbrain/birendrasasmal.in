@@ -5,81 +5,88 @@ import React, { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowRight, UserRound } from "lucide-react";
 
-const cubeFaces = [
-  { name: "front", transform: "translateZ(86px)" },
-  { name: "back", transform: "rotateY(180deg) translateZ(86px)" },
-  { name: "right", transform: "rotateY(90deg) translateZ(86px)" },
-  { name: "left", transform: "rotateY(-90deg) translateZ(86px)" },
-  { name: "top", transform: "rotateX(90deg) translateZ(86px)" },
-  { name: "bottom", transform: "rotateX(-90deg) translateZ(86px)" },
+type CubeLayer = { x: number; turns: number[]; delay: number };
+
+const solveSequence: CubeLayer[] = [
+  { x: -1, turns: [0, -90, -90, 0], delay: 0 },
+  { x: 0, turns: [0, 0, 90, 0], delay: 0.35 },
+  { x: 1, turns: [0, 90, 90, 0], delay: 0.7 },
 ];
 
-const scrambledTones = [
-  "#052c3b", "#0b5362", "#06394c", "#0b7180", "#041e30",
-  "#0a4055", "#07566b", "#031b2b", "#0a6470",
-];
+function Cubie() {
+  const faceClass =
+    "absolute inset-0 border border-cyan-200/80 bg-[linear-gradient(145deg,rgba(10,65,78,.9),rgba(1,12,23,.98))] shadow-[inset_0_0_16px_rgba(34,211,238,.2),0_0_7px_rgba(34,211,238,.22)]";
+  return (
+    <div className="absolute h-12 w-12 [transform-style:preserve-3d]">
+      <div className={faceClass} style={{ transform: "translateZ(24px)" }} />
+      <div className={faceClass} style={{ transform: "rotateY(180deg) translateZ(24px)" }} />
+      <div className={faceClass} style={{ transform: "rotateY(90deg) translateZ(24px)" }} />
+      <div className={faceClass} style={{ transform: "rotateY(-90deg) translateZ(24px)" }} />
+      <div className={faceClass} style={{ transform: "rotateX(90deg) translateZ(24px)" }} />
+      <div className={faceClass} style={{ transform: "rotateX(-90deg) translateZ(24px)" }} />
+    </div>
+  );
+}
 
 function GlassSculpture({ reduceMotion }: { reduceMotion: boolean }) {
   const [solved, setSolved] = useState(false);
+  const [cycle, setCycle] = useState(0);
 
   useEffect(() => {
     if (reduceMotion) {
       setSolved(true);
       return;
     }
-    const scrambleTimer = window.setTimeout(() => setSolved(true), 5200);
-    const resetTimer = window.setTimeout(() => setSolved(false), 10500);
-    const interval = window.setInterval(() => {
+    const solveTimer = window.setTimeout(() => setSolved(true), 4200);
+    const resetTimer = window.setTimeout(() => {
       setSolved(false);
-      window.setTimeout(() => setSolved(true), 3600);
-    }, 15800);
+      setCycle((value) => value + 1);
+    }, 9000);
+    const loop = window.setInterval(() => {
+      setSolved(false);
+      setCycle((value) => value + 1);
+    }, 12500);
     return () => {
-      window.clearTimeout(scrambleTimer);
+      window.clearTimeout(solveTimer);
       window.clearTimeout(resetTimer);
-      window.clearInterval(interval);
+      window.clearInterval(loop);
     };
-  }, [reduceMotion]);
+  }, [reduceMotion, cycle]);
 
   return (
-    <div className="relative mx-auto flex aspect-square w-full max-w-[650px] items-center justify-center [perspective:1100px]" aria-hidden="true">
-      <div className="absolute inset-[12%] rounded-full bg-cyan-400/25 blur-[90px]" />
-      <div className="absolute inset-[23%] rounded-full bg-teal-300/20 blur-[65px]" />
-      <div className="absolute h-[72%] w-[72%] rounded-full border border-cyan-300/15 shadow-[0_0_55px_rgba(34,211,238,0.12)]" />
-      <div className="absolute h-[86%] w-[86%] rounded-full border border-cyan-300/10" style={{ transform: "rotateX(68deg) rotateZ(-24deg)" }} />
-
+    <div className="relative mx-auto flex aspect-square w-full max-w-[650px] items-center justify-center" aria-hidden="true">
+      <div className="absolute inset-[12%] rounded-full bg-cyan-400/35 blur-[100px]" />
+      <div className="absolute inset-[24%] rounded-full bg-teal-300/25 blur-[65px]" />
+      <div className="absolute h-[78%] w-[78%] rounded-full border border-cyan-300/15 shadow-[0_0_65px_rgba(34,211,238,.14)]" />
       <motion.div
-        className="relative z-10 h-[190px] w-[190px] sm:h-[230px] sm:w-[230px]"
-        style={{ transformStyle: "preserve-3d" }}
-        animate={reduceMotion ? undefined : { rotateX: [-18, -18, -18, -18], rotateY: [-28, -28, -388, -748] }}
+        className="relative z-10 h-36 w-36 [perspective:900px] sm:h-48 sm:w-48"
+        animate={reduceMotion ? undefined : { rotateY: [-28, -28, 332, 692], rotateX: [-18, -18, -18, -18] }}
         transition={{ duration: 24, repeat: Infinity, ease: "linear", times: [0, 0.2, 0.6, 1] }}
+        style={{ transformStyle: "preserve-3d" }}
       >
-        {cubeFaces.map((face, faceIndex) => (
-          <div
-            key={face.name}
-            className="absolute inset-0 grid grid-cols-3 grid-rows-3 gap-[3px] border border-cyan-200/70 bg-[#031521]/90 p-[3px] shadow-[inset_0_0_24px_rgba(34,211,238,0.18)]"
-            style={{ transform: face.transform, backfaceVisibility: "hidden" }}
-          >
-            {Array.from({ length: 9 }, (_, tileIndex) => {
-              const tone = solved ? "#063b48" : scrambledTones[(tileIndex * 2 + faceIndex * 3) % scrambledTones.length];
-              return (
-                <motion.div
-                  key={tileIndex}
-                  className="relative overflow-hidden border border-cyan-300/90"
-                  animate={{
-                    backgroundColor: tone,
-                    boxShadow: solved
-                      ? "inset 0 0 16px rgba(45,212,191,.32), 0 0 13px rgba(34,211,238,.42)"
-                      : "inset 0 0 12px rgba(34,211,238,.12), 0 0 5px rgba(34,211,238,.16)",
-                  }}
-                  transition={{ duration: solved ? 0.7 : 0.45, delay: solved ? (8 - tileIndex) * 0.09 : tileIndex * 0.035 }}
-                >
-                  <div className="absolute inset-0 bg-gradient-to-br from-cyan-100/25 via-transparent to-black/65" />
-                  <div className="absolute left-1/2 top-1/2 h-1 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-100/80 shadow-[0_0_9px_3px_rgba(45,212,191,0.55)]" />
-                </motion.div>
-              );
-            })}
-          </div>
-        ))}
+        <div className="absolute inset-0 [transform-style:preserve-3d]">
+          {solveSequence.map((layer) => (
+            <motion.div
+              key={layer.x}
+              className="absolute left-1/3 top-0 h-full w-12 [transform-style:preserve-3d]"
+              style={{ transform: `translateX(${layer.x * 48}px)`, transformOrigin: "center center" }}
+              animate={reduceMotion ? undefined : { rotateX: solved ? 0 : [0, layer.turns[1], layer.turns[2], 0] }}
+              transition={{ duration: solved ? 0.8 : 4.2, delay: solved ? 0 : layer.delay, ease: [0.65, 0, 0.35, 1] }}
+            >
+              {[-1, 0, 1].flatMap((y) =>
+                [-1, 0, 1].map((z) => (
+                  <div
+                    key={`${y}-${z}`}
+                    className="absolute left-0 top-1/3"
+                    style={{ transform: `translate3d(0, ${y * 48}px, ${z * 48}px)` }}
+                  >
+                    <Cubie />
+                  </div>
+                )),
+              )}
+            </motion.div>
+          ))}
+        </div>
       </motion.div>
 
       <motion.div
@@ -110,14 +117,14 @@ export function Hero() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="relative isolate min-h-[calc(100svh-76px)] overflow-hidden bg-[#020a12] font-sans text-white">
+    <section className="relative isolate h-[calc(100svh-76px)] min-h-[620px] overflow-hidden bg-[#020a12] font-sans text-white">
       <div
         className="pointer-events-none absolute inset-0 bg-[url('/images/hero-background.webp')] bg-cover bg-center"
         aria-hidden="true"
       />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#020a12]/25 via-transparent to-transparent" />
 
-      <div className="relative mx-auto grid min-h-[calc(100svh-76px)] max-w-[1536px] items-center gap-0 px-6 pb-16 pt-12 sm:px-10 lg:grid-cols-[0.92fr_1.08fr] lg:px-20 lg:py-10">
+      <div className="relative mx-auto grid h-full min-h-0 max-w-[1536px] items-center gap-0 px-6 py-8 sm:px-10 lg:grid-cols-[0.92fr_1.08fr] lg:px-20 lg:py-8">
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
@@ -170,7 +177,7 @@ export function Hero() {
           initial={reduceMotion ? false : { opacity: 0, scale: 0.94 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          className="relative -my-10 lg:-ml-12 lg:my-0"
+          className="relative min-h-0 lg:-ml-12"
         >
           <GlassSculpture reduceMotion={Boolean(reduceMotion)} />
         </motion.div>
