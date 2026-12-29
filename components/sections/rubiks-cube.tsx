@@ -1,0 +1,206 @@
+"use client";
+
+import { Canvas, useFrame } from "@react-three/fiber";
+import { useEffect, useRef } from "react";
+import {
+  BoxGeometry,
+  Color,
+  Group,
+  Mesh,
+  MeshPhysicalMaterial,
+  Quaternion,
+  Vector3,
+} from "three";
+
+type Axis = "x" | "y" | "z";
+type Turn = { axis: Axis; layer: number; direction: 1 | -1 };
+
+const SPACING = 1.035;
+const TURN_DURATION = 0.46;
+const SCRAMBLE: Turn[] = [
+  { axis: "x", layer: 1, direction: 1 },
+  { axis: "y", layer: -1, direction: -1 },
+  { axis: "z", layer: 1, direction: 1 },
+  { axis: "x", layer: 0, direction: -1 },
+  { axis: "y", layer: 1, direction: 1 },
+  { axis: "z", layer: -1, direction: -1 },
+  { axis: "x", layer: -1, direction: 1 },
+  { axis: "y", layer: 0, direction: -1 },
+];
+
+function makeMaterials(x: number, y: number, z: number) {
+  const dark = new MeshPhysicalMaterial({
+    color: "#061521",
+    metalness: 0.72,
+    roughness: 0.24,
+    clearcoat: 1,
+    clearcoatRoughness: 0.12,
+    emissive: new Color("#062c3a"),
+    emissiveIntensity: 0.35,
+  });
+  const sticker = (color: string) =>
+    new MeshPhysicalMaterial({
+      color,
+      metalness: 0.34,
+      roughness: 0.2,
+      clearcoat: 1,
+      clearcoatRoughness: 0.08,
+      emissive: new Color(color),
+      emissiveIntensity: 0.42,
+    });
+
+  // BoxGeometry material order: +X, -X, +Y, -Y, +Z, -Z.
+  return [
+    x === 1 ? sticker("#48e5f2") : dark,
+    x === -1 ? sticker("#159dbd") : dark,
+    y === 1 ? sticker("#a0f6ff") : dark,
+    y === -1 ? sticker("#087f9f") : dark,
+    z === 1 ? sticker("#35cce5") : dark,
+    z === -1 ? sticker("#0b6688") : dark,
+  ];
+}
+
+function CubeScene({ reducedMotion }: { reducedMotion: boolean }) {
+  const root = useRef<Group>(null);
+  const activePivot = useRef<Group | null>(null);
+  const cubies = useRef<Mesh[]>([]);
+  const turnIndex = useRef(0);
+  const turnStarted = useRef(0);
+  const currentTurn = useRef<Turn | null>(null);
+  const baseQuaternion = useRef(new Quaternion());
+  const geometry = useRef(new BoxGeometry(0.94, 0.94, 0.94));
+
+  useEffect(() => {
+    const group = root.current;
+    if (!group) return;
+
+    const pieces: Mesh[] = [];
+    for (let x = -1; x <= 1; x += 1) {
+      for (let y = -1; y <= 1; y += 1) {
+        for (let z = -1; z <= 1; z += 1) {
+          const cubie = new Mesh(geometry.current, makeMaterials(x, y, z));
+          cubie.position.set(x * SPACING, y * SPACING, z * SPACING);
+          cubie.userData.grid = new Vector3(x, y, z);
+          group.add(cubie);
+          pieces.push(cubie);
+        }
+      }
+    }
+    cubies.current = pieces;
+
+    return () => {
+      pieces.forEach((piece) => {
+        group.remove(piece);
+        piece.material instanceof Array && piece.material.forEach((material) => material.dispose());
+      });
+      geometry.current.dispose();
+      cubies.current = [];
+    };
+  }, []);
+
+  useFrame((state, delta) => {
+    const group = root.current;
+    if (!group) return;
+
+    if (!reducedMotion) {
+      group.rotation.y += delta * 0.12;
+      group.rotation.x = -0.28 + Math.sin(state.clock.elapsedTime * 0.22) * 0.025;
+    }
+
+    if (reducedMotion || cubies.current.length !== 27) return;
+
+    if (!currentTurn.current) {
+      const sequenceLength = SCRAMBLE.length * 2;
+      if (turnIndex.current >= sequenceLength) turnIndex.current = 0;
+      const isSolving = turnIndex.current >= SCRAMBLE.length;
+      const moveIndex = isSolving
+        ? sequenceLength - 1 - turnIndex.current
+        : turnIndex.current;
+      const base = SCRAMBLE[moveIndex];
+      const turn: Turn = {
+        ...base,
+        direction: (isSolving ? -base.direction : base.direction) as 1 | -1,
+      };
+      const pivot = new Group();
+      group.add(pivot);
+      const selected = cubies.current.filter(
+        (piece) => Math.round(piece.userData.grid[turn.axis]) === turn.layer,
+      );
+      selected.forEach((piece) => pivot.attach(piece));
+      activePivot.current = pivot;
+      currentTurn.current = turn;
+      turnStarted.current = state.clock.elapsedTime;
+      return;
+    }
+
+    const turn = currentTurn.current;
+    const pivot = activePivot.current;
+    if (!turn || !pivot) return;
+
+    const elapsed = state.clock.elapsedTime - turnStarted.current;
+    const progress = Math.min(elapsed / TURN_DURATION, 1);
+    const eased = 1 - Math.pow(1 - progress, 3);
+    const angle = (Math.PI / 2) * turn.direction * eased;
+    pivot.rotation.set(0, 0, 0);
+    pivot.rotation[turn.axis] = angle;
+
+    if (progress >= 1) {
+      const selected = [...pivot.children] as Mesh[];
+      selected.forEach((piece) => {
+        group.attach(piece);
+        piece.position.set(
+          Math.round(piece.position.x / SPACING) * SPACING,
+          Math.round(piece.position.y / SPACING) * SPACING,
+          Math.round(piece.position.z / SPACING) * SPACING,
+        );
+        piece.userData.grid.set(
+          Math.round(piece.position.x / SPACING),
+          Math.round(piece.position.y / SPACING),
+          Math.round(piece.position.z / SPACING),
+        );
+      });
+      group.remove(pivot);
+      activePivot.current = null;
+      currentTurn.current = null;
+      turnIndex.current += 1;
+    }
+  });
+
+  return (
+    <group ref={root}>
+      <mesh position={[0, 0, 0]} visible={false}>
+        <boxGeometry args={[0.01, 0.01, 0.01]} />
+        <meshBasicMaterial />
+      </mesh>
+    </group>
+  );
+}
+
+export function RubiksCube({ reducedMotion = false }: { reducedMotion?: boolean }) {
+  return (
+    <div className="relative mx-auto aspect-square w-full max-w-[620px]">
+      <div className="pointer-events-none absolute inset-[9%] rounded-full bg-cyan-400/25 blur-[100px]" />
+      <div className="pointer-events-none absolute inset-[22%] rounded-full bg-teal-300/20 blur-[75px]" />
+      <Canvas
+        camera={{ position: [5.2, 4.2, 6.2], fov: 34 }}
+        dpr={[1, 1.5]}
+        gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
+        onCreated={({ gl }) => {
+          gl.setClearColor("#020a12", 0);
+        }}
+      >
+        <ambientLight intensity={1.15} />
+        <directionalLight position={[5, 7, 6]} intensity={3.2} color="#d8faff" />
+        <pointLight position={[-4, 1, 3]} intensity={32} distance={12} color="#18c9f2" />
+        <pointLight position={[3, -3, -4]} intensity={24} distance={10} color="#087eae" />
+        <CubeScene reducedMotion={reducedMotion} />
+      </Canvas>
+      <div className="pointer-events-none absolute right-[1%] top-[14%] rounded-full border border-cyan-100/20 bg-[#071522]/85 px-3 py-2 font-mono text-[9px] tracking-[0.2em] text-cyan-100/80 shadow-lg backdrop-blur-md">
+        CUBE / {reducedMotion ? "SOLVED" : "SEQUENCE"}
+      </div>
+      <div className="pointer-events-none absolute bottom-[10%] left-[1%] rounded-full border border-white/10 bg-[#071522]/85 px-3 py-2 font-mono text-[9px] tracking-[0.2em] text-slate-300/80 shadow-lg backdrop-blur-md">
+        27 CUBIES / 3D MOTION
+      </div>
+    </div>
+  );
+}
