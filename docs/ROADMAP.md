@@ -2,8 +2,8 @@
 
 **Project:** [birendrasasmal.in](https://birendrasasmal.in)  
 **Repository:** `birenwithbrain/birendrasasmal.in`  
-**Roadmap version:** 1.2  
-**Last updated:** 2026-12-29  
+**Roadmap version:** 1.3  
+**Last updated:** 2026-12-30  
 **Status:** Active
 
 ## 1. Project principles
@@ -288,37 +288,45 @@ The design track may produce research, references, and documentation during this
 
 ## 7. Current checkpoint — 2026-12-30
 
-The core portfolio foundation and the initial metadata cleanup are now integrated into `develop`.
+**Phase 2 — Core functionality: accepted.** The core website structure and agreed functionality are implemented, and the owner has completed the remaining user-facing smoke checks with no visible mobile layout or navigation issues.
 
 **Merged implementation:**
-- PR #1–#3: early MDX-based Labs, Projects, and homepage previews were merged during development.
-- PR #4: core portfolio foundation merged, including the seven core routes, shared layout, mobile navigation, truthful Command Center content, certification empty state, corrected social links, and resume PDF actions.
+- PR #1–#3: early MDX-based Labs, Projects, and homepage previews were merged during development; the later migration removed MDX and deferred Labs/Blog remnants.
+- PR #4: core portfolio foundation, including the seven core routes, shared layout, navigation, truthful Command Center content, certification empty state, social links, and resume PDF actions.
 - PR #5 and #6: migrated project content to typed TypeScript data and removed the MDX pipeline and deferred Labs/Blog remnants.
-- PR #7: added page-specific metadata, dynamic project metadata, removed the unused placeholder MDX article, and removed a stale Contact TODO.
-- Current `develop` HEAD: `69fa05316a272f6f3725930e6c3a04a5b232ac39`.
+- PR #7: initial page-specific metadata and cleanup.
+- PR #9: centralized typed certification data and certification links.
+- PR #10: added the AWS Path-Based Routing with Application Load Balancer and Automated, Cost-Optimized AWS Logging Pipeline projects.
+- PR #11: added and verified the mobile bottom navigation.
+- PR #12: added metadataBase, Open Graph/Twitter metadata, canonical URLs, sitemap, and robots routes.
+- PR #13: added Resume links on About and Contact, refined mobile placement, removed redundant eyebrow labels, and removed the “My Contribution” section from project cards while preserving their other content.
 
-**Baseline audit:** See [`docs/BASELINE_AUDIT.md`](./BASELINE_AUDIT.md). The repository confirms the seven required core route files, typed project data for three projects, shared navigation/footer, a resume PDF asset, and page-level metadata. The user reports that lint and production build checks passed after PR #7.
+**Owner-verified checks:**
+- Projects and certifications are present on their respective pages.
+- Resume viewing and downloading work.
+- Contact links work.
+- Mobile bottom navigation works, and the Resume is reachable through About and Contact.
+- The owner reports the final mobile layout/navigation check is flawless, with no visible horizontal overflow or navigation problems.
+- Lint and production build were reported successful after the latest implementation changes.
+- The current temporary Cloudflare Pages site and its Web Analytics configuration were reviewed. The temporary deployment remains live by design; the main repository must not be connected or migrated until Phase 6.
 
-**Outstanding verification and gaps:**
-- Browser-level route, mobile navigation, resume PDF, external-link, and invalid-slug checks have not been independently observed in this audit.
-- The Certifications page currently displays an honest empty state. Reconcile it with credentials listed on the public LinkedIn profile before deciding what to publish.
-- The Projects data currently contains three entries. Review other completed work and select only evidence-backed projects suitable for the core Projects section; do not move deferred Labs into the site early.
-- SEO still needs a production pass for metadataBase/canonical URLs, Open Graph/Twitter previews, sitemap, and robots directives.
-- No automated test suite or test script is present. GitHub Actions checks were not observed for the recent PRs.
-- Cloudflare Pages deployment settings, custom-domain/DNS behaviour, and Cloudflare Web Analytics injection remain external checks; repository files alone do not prove these are configured.
-- Accessibility and responsive behaviour require browser testing. A skip-to-content link is not currently present.
-- The mono font token references the disabled Geist variable. Geist remains disabled as intended; resolve the fallback/token mismatch deliberately rather than re-enabling Geist.
-- The current CSS defines light and dark token sets, but the root layout does not activate the `.dark` class. The dark-mode-first visual direction belongs in the approved visual-design work, not an unplanned redesign during this audit.
+**Remaining limitations and deferred verification:**
+- The mobile check is an owner-reported smoke test, not a comprehensive cross-device/browser or accessibility audit.
+- Keyboard focus, screen-reader behaviour, contrast, and reduced-motion behaviour still require the planned Phase 6 audit.
+- No automated test suite or GitHub Actions CI checks have been established as part of this phase.
+- Production deployment of the main repository, custom-domain migration, DNS cutover, and final analytics verification remain Phase 6 work. Do not alter the current temporary deployment.
+- A complete multi-browser route/invalid-slug matrix has not been independently executed in this checkpoint.
 
 **Phase status:**
-- Phase 0 — Baseline audit: repository inspection and gap mapping documented; production/browser checks remain explicitly unverified.
-- Phase 1 — Core website structure: route and shared-layout structure is present in the repository.
-- Phase 2 — Core functionality: partially verified; the outstanding items above must be resolved or explicitly accepted.
-- Phase 3 — Design preparation: selected hybrid direction remains the approved direction; no visual implementation is authorized by this audit.
-- Phase 4 — Visual transformation and Phase 5 — Labs/Blog remain gated by the roadmap prerequisites.
-- Phase 6 — Production release checks remain outstanding.
+- Phase 0 — Baseline audit: completed as a repository/code baseline; see the dated addendum in [docs/BASELINE_AUDIT.md](./BASELINE_AUDIT.md).
+- Phase 1 — Core website structure: complete.
+- Phase 2 — Core functionality: accepted based on repository implementation, reported successful lint/build, and owner-verified user journeys. The remaining comprehensive accessibility and production checks are explicitly deferred to Phase 6.
+- Phase 3 — Creative design preparation: approved hybrid direction; proceed with design research/specification only, without visual implementation until the design is approved.
+- Phase 4 — Visual transformation: gated by the approved Phase 3 design specification.
+- Phase 5 — DevOps Labs and Blog: remain deferred until after Phase 4.
+- Phase 6 — Quality engineering and production release: outstanding.
 
-**Next checkpoint:** Complete the remaining Phase 2 content and browser-verification work before beginning visual implementation. Keep Labs and Blog deferred until Phase 5.
+**Next checkpoint:** Begin Phase 3 design preparation. Keep the core architecture stable, avoid premature visual implementation, and continue to defer Labs and Blog until Phase 5.
   
 ## 8. Scope guardrails
 
