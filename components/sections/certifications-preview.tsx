@@ -10,8 +10,7 @@ export function CertificationsPreview() {
   return (
     <section className="mx-auto max-w-7xl px-6 py-16">
       <div className="mb-8">
-        <p className="font-mono text-sm text-muted-foreground">Credentials</p>
-        <h2 className="mt-2 text-3xl font-semibold tracking-tight">Certifications & Recognition</h2>
+        <h2 className="text-3xl font-semibold tracking-tight">Certifications & Recognition</h2>
         <p className="mt-3 max-w-2xl text-muted-foreground">
           Professional certification, structured learning, and community recognition,
           with links to the corresponding credential records.
