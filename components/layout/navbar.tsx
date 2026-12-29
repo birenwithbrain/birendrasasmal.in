@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MobileBottomNav } from "@/components/layout/mobile-bottom-nav";
 
 const navigation = [
   { name: "About", href: "/about" },
@@ -38,18 +39,7 @@ export function Navbar() {
           <NavigationLinks />
         </nav>
 
-        <details className="relative md:hidden">
-          <summary className="cursor-pointer list-none rounded-md border border-border px-3 py-2 text-sm font-medium marker:hidden">
-            <span className="sr-only">Toggle navigation</span>
-            Menu
-          </summary>
-          <nav
-            aria-label="Mobile navigation"
-            className="absolute right-0 top-full z-50 mt-2 flex min-w-48 flex-col gap-4 rounded-xl border border-border bg-background p-4 shadow-lg"
-          >
-            <NavigationLinks />
-          </nav>
-        </details>
+        <MobileBottomNav />
       </div>
     </header>
   );
