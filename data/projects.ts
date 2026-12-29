@@ -202,6 +202,7 @@ export const projects: Project[] = [
     ],
     status: "Completed",
     date: "2026-06",
+    displayDate: "June 2026",
     featured: true,
     links: [],
     caseStudy: {
