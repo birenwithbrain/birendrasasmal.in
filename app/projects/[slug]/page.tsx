@@ -91,7 +91,7 @@ export default async function ProjectPage({
           <span aria-hidden="true">·</span>
           <span>{project.status}</span>
           <span aria-hidden="true">·</span>
-          <time dateTime={project.date}>{project.date}</time>
+          <time dateTime={project.date}>{project.displayDate ?? project.date}</time>
         </div>
 
         <h1 className="mt-4 text-5xl font-semibold tracking-tight md:text-6xl">

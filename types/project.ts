@@ -25,6 +25,7 @@ export interface Project {
   technologies: string[];
   status: ProjectStatus;
   date: string;
+  displayDate?: string;
   featured: boolean;
   links: ProjectLink[];
   caseStudy: ProjectCaseStudy;

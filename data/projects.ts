@@ -176,6 +176,119 @@ export const projects: Project[] = [
       ],
     },
   },
+
+  {
+    slug: "aws-path-based-routing-alb",
+    title: "AWS Path-Based Routing with Application Load Balancer",
+    category: "Cloud Networking",
+    tagline: "Route application requests to the right backend using path-based listener rules.",
+    description:
+      "A hands-on AWS project demonstrating path-based routing with an Application Load Balancer, presented through a multi-cloud DevOps portal interface.",
+    problem:
+      "When an application exposes multiple services, sending every request to the same backend makes routing less flexible. Requests need to reach the appropriate service based on the requested URL path.",
+    solution:
+      "Configured an AWS Application Load Balancer to use path-based routing so incoming requests can be directed to the corresponding target group according to their URL path.",
+    contribution: [
+      "Built the multi-cloud DevOps portal interface used to present the project.",
+      "Configured path-based request routing with an AWS Application Load Balancer.",
+      "Organized application paths and their corresponding routing destinations.",
+    ],
+    technologies: [
+      "Amazon Web Services",
+      "Application Load Balancer",
+      "Listener Rules",
+      "Target Groups",
+      "Path-Based Routing",
+    ],
+    status: "Completed",
+    date: "2026-06",
+    displayDate: "June 2026",
+    featured: true,
+    links: [],
+    caseStudy: {
+      architecture: [
+        "Client requests enter through an AWS Application Load Balancer.",
+        "Listener rules evaluate the request path and select the matching target group.",
+        "The selected target group forwards the request to its registered application targets.",
+        "A multi-cloud portal interface presents the project and its cloud-platform context.",
+      ],
+      implementation: [
+        "Set up an Application Load Balancer for application traffic.",
+        "Defined path-based listener rules for routing requests.",
+        "Associated routing rules with the appropriate target groups.",
+        "Presented the project through a multi-cloud DevOps portal interface.",
+      ],
+      challenges: [
+        "Designing path rules so requests are matched to the intended application destination.",
+        "Keeping routing configuration understandable as application paths and target groups are added.",
+      ],
+      outcomes: [
+        "Completed a working path-based routing project using an AWS Application Load Balancer.",
+        "Demonstrated how one load balancer can route requests to different application targets based on URL paths.",
+      ],
+      lessonsLearned: [
+        "Path-based routing can support multiple application services behind a shared entry point.",
+        "Listener rules and target groups should be planned together so routing behaviour remains predictable.",
+      ],
+    },
+  },
+  {
+    slug: "aws-automated-log-archival",
+    title: "Automated, Cost-Optimized AWS Logging Pipeline",
+    category: "Cloud Operations",
+    tagline: "An end-to-end AWS logging and archival pipeline.",
+    description:
+      "Built an AWS logging workflow to collect and archive Linux/EC2 log data using AWS services, with archived data available for querying through Athena.",
+    problem:
+      "Keeping operational logs available for investigation while managing long-term storage requires a repeatable collection and archival workflow.",
+    solution:
+      "Created an automated AWS logging and archival pipeline using EC2/Linux log sources, AWS logging and compute services, S3 storage, and Athena for querying archived data.",
+    contribution: [
+      "Built the end-to-end logging and archival workflow.",
+      "Worked with Linux and EC2 log sources and AWS services in the pipeline.",
+      "Used Amazon S3 as the log archive destination.",
+      "Prepared archived log data for querying with Amazon Athena.",
+    ],
+    technologies: [
+      "Amazon EC2",
+      "Linux",
+      "Amazon CloudWatch",
+      "AWS Lambda",
+      "Amazon S3",
+      "Amazon Athena",
+    ],
+    status: "Completed",
+    date: "2026",
+    featured: true,
+    links: [],
+    caseStudy: {
+      architecture: [
+        "Linux/EC2 workloads provide the operational log data.",
+        "AWS logging services collect and make the log data available to the workflow.",
+        "AWS Lambda supports automated processing and archival steps.",
+        "Amazon S3 stores the archived log data.",
+        "Amazon Athena provides a way to query the archived data.",
+      ],
+      implementation: [
+        "Set up the AWS logging and archival workflow around Linux/EC2 log data.",
+        "Used AWS Lambda to automate log-processing and export steps.",
+        "Stored archived logs in Amazon S3.",
+        "Prepared the archived data for querying through Amazon Athena.",
+      ],
+      challenges: [
+        "Coordinating log collection, processing, storage, and querying across multiple AWS services.",
+        "Balancing log availability and retention needs with storage-cost considerations.",
+      ],
+      outcomes: [
+        "Completed an end-to-end AWS log collection and archival pipeline.",
+        "Made archived log data available for analysis through Amazon Athena.",
+      ],
+      lessonsLearned: [
+        "Separating log collection, processing, archival, and querying responsibilities makes the pipeline easier to reason about.",
+        "Storage lifecycle and retention decisions are important parts of cost-aware logging design.",
+      ],
+    },
+  },
 ];
 
 export function getProjectBySlug(slug: string): Project | undefined {
