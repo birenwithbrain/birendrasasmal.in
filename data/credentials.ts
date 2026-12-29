@@ -33,8 +33,8 @@ export const credentialGroups: CredentialGroup[] = [
       issued: "October 27, 2025",
       credentialId: "102995326OCI25AICFA",
       description: "Oracle Certified Foundations Associate credential covering foundational AI concepts in the Oracle Cloud Infrastructure certification program.",
-      href: "https://brm-certview.oracle.com/ords/certview/ecertificate?ssn=OC7512765&trackId=OCI25AICFA&key=a7b85beb6ef5b94996776da313b2e408c6b2aee5",
-      linkLabel: "View Oracle certificate",
+      href: "https://www.linkedin.com/in/birendra-sasmal/overlay/Certifications/710990688/treasury/?profileId=ACoAAE7yK-oBqqYxP_tcl6ZvIw0NChSBFBPQpKk",
+      linkLabel: "View LinkedIn credential",
     }],
   },
   {
