@@ -20,10 +20,7 @@ const siteUrl = "https://birendrasasmal.in";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: {
-    default: "Birendra Sasmal | Cloud & DevOps",
-    template: "%s | Birendra Sasmal",
-  },
+  title: "Birendra Sasmal | Cloud & DevOps",
   description:
     "Personal portfolio of Birendra Sasmal, featuring cloud and DevOps projects, engineering work, and technical skills.",
   alternates: { canonical: "/" },
