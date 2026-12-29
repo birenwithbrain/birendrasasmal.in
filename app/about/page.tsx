@@ -15,6 +15,15 @@ export default function AboutPage() {
         Building toward a career in Cloud & DevOps.
       </h1>
 
+      <div className="mt-5 md:hidden">
+        <Link
+          href="/resume"
+          className="inline-flex rounded-md bg-foreground px-5 py-3 text-sm font-medium text-background transition-opacity hover:opacity-90"
+        >
+          View Resume
+        </Link>
+      </div>
+
       <div className="mt-8 space-y-6 text-lg leading-8 text-muted-foreground">
         <p>
           I&apos;m Birendra Sasmal, a developer focused on cloud infrastructure,
@@ -33,7 +42,7 @@ export default function AboutPage() {
         </p>
       </div>
 
-      <div className="mt-10">
+      <div className="mt-10 hidden md:block">
         <Link
           href="/resume"
           className="inline-flex rounded-md bg-foreground px-5 py-3 text-sm font-medium text-background transition-opacity hover:opacity-90"
