@@ -67,17 +67,17 @@ function CubeScene({ reducedMotion }: { reducedMotion: boolean }) {
   const turnStarted = useRef(0);
   const pauseUntil = useRef(0);
   const currentTurn = useRef<Turn | null>(null);
-  const geometry = useRef(new BoxGeometry(0.94, 0.94, 0.94));
 
   useEffect(() => {
     const group = root.current;
     if (!group) return;
 
     const pieces: Mesh[] = [];
+    const geometry = new BoxGeometry(0.94, 0.94, 0.94);
     for (let x = -1; x <= 1; x += 1) {
       for (let y = -1; y <= 1; y += 1) {
         for (let z = -1; z <= 1; z += 1) {
-          const cubie = new Mesh(geometry.current, makeMaterials(x, y, z));
+          const cubie = new Mesh(geometry, makeMaterials(x, y, z));
           cubie.position.set(x * SPACING, y * SPACING, z * SPACING);
           cubie.userData.grid = new Vector3(x, y, z);
           group.add(cubie);
@@ -92,7 +92,7 @@ function CubeScene({ reducedMotion }: { reducedMotion: boolean }) {
         group.remove(piece);
         piece.material instanceof Array && piece.material.forEach((material) => material.dispose());
       });
-      geometry.current.dispose();
+      geometry.dispose();
       cubies.current = [];
     };
   }, []);
