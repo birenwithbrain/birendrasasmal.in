@@ -8,7 +8,6 @@ import {
   Group,
   Mesh,
   MeshPhysicalMaterial,
-  Quaternion,
   Vector3,
 } from "three";
 
@@ -66,8 +65,8 @@ function CubeScene({ reducedMotion }: { reducedMotion: boolean }) {
   const cubies = useRef<Mesh[]>([]);
   const turnIndex = useRef(0);
   const turnStarted = useRef(0);
+  const pauseUntil = useRef(0);
   const currentTurn = useRef<Turn | null>(null);
-  const baseQuaternion = useRef(new Quaternion());
   const geometry = useRef(new BoxGeometry(0.94, 0.94, 0.94));
 
   useEffect(() => {
@@ -111,7 +110,11 @@ function CubeScene({ reducedMotion }: { reducedMotion: boolean }) {
 
     if (!currentTurn.current) {
       const sequenceLength = SCRAMBLE.length * 2;
-      if (turnIndex.current >= sequenceLength) turnIndex.current = 0;
+      if (turnIndex.current >= sequenceLength) {
+        turnIndex.current = 0;
+        pauseUntil.current = state.clock.elapsedTime + 1.4;
+      }
+      if (state.clock.elapsedTime < pauseUntil.current) return;
       const isSolving = turnIndex.current >= SCRAMBLE.length;
       const moveIndex = isSolving
         ? sequenceLength - 1 - turnIndex.current
@@ -123,9 +126,12 @@ function CubeScene({ reducedMotion }: { reducedMotion: boolean }) {
       };
       const pivot = new Group();
       group.add(pivot);
-      const selected = cubies.current.filter(
-        (piece) => Math.round(piece.userData.grid[turn.axis]) === turn.layer,
-      );
+      const selected = cubies.current.filter((piece) => {
+        const grid = piece.userData.grid as Vector3;
+        const coordinate =
+          turn.axis === "x" ? grid.x : turn.axis === "y" ? grid.y : grid.z;
+        return Math.round(coordinate) === turn.layer;
+      });
       selected.forEach((piece) => pivot.attach(piece));
       activePivot.current = pivot;
       currentTurn.current = turn;
