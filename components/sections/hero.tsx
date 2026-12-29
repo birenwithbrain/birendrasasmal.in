@@ -27,12 +27,12 @@ function GlassSculpture({ reduceMotion }: { reduceMotion: boolean }) {
       setSolved(true);
       return;
     }
-    const scrambleTimer = window.setTimeout(() => setSolved(true), 3600);
-    const resetTimer = window.setTimeout(() => setSolved(false), 9200);
+    const scrambleTimer = window.setTimeout(() => setSolved(true), 5200);
+    const resetTimer = window.setTimeout(() => setSolved(false), 10500);
     const interval = window.setInterval(() => {
       setSolved(false);
       window.setTimeout(() => setSolved(true), 3600);
-    }, 12800);
+    }, 15800);
     return () => {
       window.clearTimeout(scrambleTimer);
       window.clearTimeout(resetTimer);
@@ -41,17 +41,17 @@ function GlassSculpture({ reduceMotion }: { reduceMotion: boolean }) {
   }, [reduceMotion]);
 
   return (
-    <div className="relative mx-auto flex aspect-square w-full max-w-[650px] items-center justify-center" aria-hidden="true">
+    <div className="relative mx-auto flex aspect-square w-full max-w-[650px] items-center justify-center [perspective:1100px]" aria-hidden="true">
       <div className="absolute inset-[12%] rounded-full bg-cyan-400/25 blur-[90px]" />
       <div className="absolute inset-[23%] rounded-full bg-teal-300/20 blur-[65px]" />
       <div className="absolute h-[72%] w-[72%] rounded-full border border-cyan-300/15 shadow-[0_0_55px_rgba(34,211,238,0.12)]" />
       <div className="absolute h-[86%] w-[86%] rounded-full border border-cyan-300/10" style={{ transform: "rotateX(68deg) rotateZ(-24deg)" }} />
 
       <motion.div
-        className="relative z-10 h-[172px] w-[172px] sm:h-[210px] sm:w-[210px]"
-        style={{ transformStyle: "preserve-3d", perspective: "1000px" }}
-        animate={reduceMotion ? undefined : { rotateX: [-24, -12, -24], rotateY: [-34, 326, 686] }}
-        transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+        className="relative z-10 h-[190px] w-[190px] sm:h-[230px] sm:w-[230px]"
+        style={{ transformStyle: "preserve-3d" }}
+        animate={reduceMotion ? undefined : { rotateX: [-18, -18, -18, -18], rotateY: [-28, -28, -388, -748] }}
+        transition={{ duration: 24, repeat: Infinity, ease: "linear", times: [0, 0.2, 0.6, 1] }}
       >
         {cubeFaces.map((face, faceIndex) => (
           <div
@@ -71,7 +71,7 @@ function GlassSculpture({ reduceMotion }: { reduceMotion: boolean }) {
                       ? "inset 0 0 16px rgba(45,212,191,.32), 0 0 13px rgba(34,211,238,.42)"
                       : "inset 0 0 12px rgba(34,211,238,.12), 0 0 5px rgba(34,211,238,.16)",
                   }}
-                  transition={{ duration: solved ? 1.1 : 0.55, delay: solved ? tileIndex * 0.045 : 0 }}
+                  transition={{ duration: solved ? 0.7 : 0.45, delay: solved ? (8 - tileIndex) * 0.09 : tileIndex * 0.035 }}
                 >
                   <div className="absolute inset-0 bg-gradient-to-br from-cyan-100/25 via-transparent to-black/65" />
                   <div className="absolute left-1/2 top-1/2 h-1 w-1 -translate-x-1/2 -translate-y-1/2 rounded-full bg-cyan-100/80 shadow-[0_0_9px_3px_rgba(45,212,191,0.55)]" />
@@ -110,14 +110,14 @@ export function Hero() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <section className="relative isolate min-h-[min(850px,calc(100svh-4rem))] overflow-hidden bg-[#020a12] font-sans text-white">
+    <section className="relative isolate min-h-[calc(100svh-76px)] overflow-hidden bg-[#020a12] font-sans text-white">
       <div
         className="pointer-events-none absolute inset-0 bg-[url('/images/hero-background.webp')] bg-cover bg-center"
         aria-hidden="true"
       />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#020a12]/25 via-transparent to-transparent" />
 
-      <div className="relative mx-auto grid min-h-[min(850px,calc(100svh-4rem))] max-w-[1536px] items-center gap-0 px-6 pb-16 pt-12 sm:px-10 lg:grid-cols-[0.92fr_1.08fr] lg:px-20 lg:py-10">
+      <div className="relative mx-auto grid min-h-[calc(100svh-76px)] max-w-[1536px] items-center gap-0 px-6 pb-16 pt-12 sm:px-10 lg:grid-cols-[0.92fr_1.08fr] lg:px-20 lg:py-10">
         <motion.div
           initial={reduceMotion ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
