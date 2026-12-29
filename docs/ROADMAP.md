@@ -297,11 +297,11 @@ The following repository progress has been observed:
 
 These merged changes are progress, not proof that the whole site is complete.
 
-**Current work:** Core-site cleanup and the approved project-content architecture migration are being implemented on focused feature branches. PR #4 (`feature/core-site-foundation`) remains a draft prerequisite; the MDX-removal branch is based on its current head.
+**Current work:** PR #6 (final MDX cleanup) has been merged into PR #5's branch. PR #5 contains the typed TypeScript project-data migration and is ready for integration into PR #4 (`feature/core-site-foundation`).
 
-**Verification status:** Local build and lint have not yet been run in this environment. They must pass before the changes are merged.
+**Verification status:** On the combined MDX-cleanup branch, `npm ci`, `npm run lint`, and `npm run build` completed successfully. The build generated the core static routes and the three project detail pages. GitHub currently reports no automated checks for these PRs; the successful local checks are the available verification evidence.
 
-**Next checkpoint:** Complete the TypeScript project-data migration, remove the unused MDX pipeline and deferred Labs/Blog placeholders, then verify the complete core project journeys.
+**Next checkpoint:** Integrate the MDX-free project architecture into the core-site foundation, verify the merged branch, then merge the completed core foundation into `develop`.
 
 ## 8. Scope guardrails
 
