@@ -16,10 +16,32 @@ import "./globals.css";
 //   subsets: ["latin"],
 // });
 
+const siteUrl = "https://birendrasasmal.in";
+
 export const metadata: Metadata = {
-  title: "Birendra Sasmal | Cloud & DevOps",
+  metadataBase: new URL(siteUrl),
+  title: {
+    default: "Birendra Sasmal | Cloud & DevOps",
+    template: "%s | Birendra Sasmal",
+  },
   description:
     "Personal portfolio of Birendra Sasmal, featuring cloud and DevOps projects, engineering work, and technical skills.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    url: siteUrl,
+    siteName: "Birendra Sasmal",
+    title: "Birendra Sasmal | Cloud & DevOps",
+    description:
+      "Personal portfolio of Birendra Sasmal, featuring cloud and DevOps projects, engineering work, and technical skills.",
+  },
+  twitter: {
+    card: "summary",
+    title: "Birendra Sasmal | Cloud & DevOps",
+    description:
+      "Personal portfolio of Birendra Sasmal, featuring cloud and DevOps projects, engineering work, and technical skills.",
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
