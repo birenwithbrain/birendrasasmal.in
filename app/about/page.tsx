@@ -4,6 +4,7 @@ export const metadata: Metadata = {
   title: "About | Birendra Sasmal",
   description:
     "Learn about Birendra Sasmal's focus on cloud infrastructure, DevOps, automation, and practical engineering through hands-on projects.",
+  alternates: { canonical: "/about" },
 };
 
 export default function AboutPage() {
