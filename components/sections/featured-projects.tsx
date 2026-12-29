@@ -7,11 +7,7 @@ export function FeaturedProjects() {
   return (
     <section className="mx-auto max-w-7xl px-6 py-16">
       <div className="mb-8">
-        <p className="font-mono text-sm text-muted-foreground">
-          Selected Work
-        </p>
-
-        <h2 className="mt-2 text-3xl font-semibold tracking-tight">
+        <h2 className="text-3xl font-semibold tracking-tight">
           Featured Projects
         </h2>
 

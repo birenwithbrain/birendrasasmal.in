@@ -13,8 +13,7 @@ export default function CertificationsPage() {
   return (
     <section className="mx-auto max-w-6xl px-6 py-24 md:py-32">
       <div className="max-w-3xl">
-        <p className="font-mono text-sm text-muted-foreground">Certifications & Credentials</p>
-        <h1 className="mt-3 text-5xl font-semibold tracking-tight md:text-6xl">Learning, verified.</h1>
+        <h1 className="text-5xl font-semibold tracking-tight md:text-6xl">Learning, verified.</h1>
         <p className="mt-6 text-lg leading-8 text-muted-foreground">
           A record of professional certification, structured learning, technical training,
           and community leadership. Each entry links to its issuing platform or credential record.

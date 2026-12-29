@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "About | Birendra Sasmal",
@@ -10,13 +11,18 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <section className="mx-auto max-w-4xl px-6 py-24 md:py-32">
-      <p className="font-mono text-sm text-muted-foreground">
-        About
-      </p>
-
-      <h1 className="mt-3 text-5xl font-semibold tracking-tight md:text-6xl">
+      <h1 className="text-5xl font-semibold tracking-tight md:text-6xl">
         Building toward a career in Cloud & DevOps.
       </h1>
+
+      <div className="mt-5 md:hidden">
+        <Link
+          href="/resume"
+          className="inline-flex rounded-md bg-foreground px-5 py-3 text-sm font-medium text-background transition-opacity hover:opacity-90"
+        >
+          View Resume
+        </Link>
+      </div>
 
       <div className="mt-8 space-y-6 text-lg leading-8 text-muted-foreground">
         <p>
@@ -34,6 +40,15 @@ export default function AboutPage() {
           This website is my engineering portfolio and a record of that
           journey.
         </p>
+      </div>
+
+      <div className="mt-10 hidden md:block">
+        <Link
+          href="/resume"
+          className="inline-flex rounded-md bg-foreground px-5 py-3 text-sm font-medium text-background transition-opacity hover:opacity-90"
+        >
+          View Resume
+        </Link>
       </div>
     </section>
   );

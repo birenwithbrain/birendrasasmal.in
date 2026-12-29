@@ -11,11 +11,7 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <section className="mx-auto max-w-4xl px-6 py-24 md:py-32">
-      <p className="font-mono text-sm text-muted-foreground">
-        Contact
-      </p>
-
-      <h1 className="mt-3 text-5xl font-semibold tracking-tight md:text-6xl">
+      <h1 className="text-5xl font-semibold tracking-tight md:text-6xl">
         Let&apos;s connect.
       </h1>
 
@@ -49,6 +45,13 @@ export default function ContactPage() {
         >
           Email Me
         </a>
+
+        <Link
+          href="/resume"
+          className="rounded-md border border-border px-5 py-3 text-sm font-medium transition-colors hover:bg-muted"
+        >
+          View Resume
+        </Link>
       </div>
     </section>
   );
