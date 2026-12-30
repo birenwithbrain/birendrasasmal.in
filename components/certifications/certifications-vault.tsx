@@ -5,13 +5,7 @@ import {
   ArrowUpRight,
   Award,
   BadgeCheck,
-  BookOpen,
-  BrainCircuit,
-  Cloud,
-  ExternalLink,
-  GraduationCap,
   Orbit,
-  Sparkles,
   Users,
 } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
@@ -220,9 +214,9 @@ export default function CertificationsVault({ credentialGroups }: VaultProps) {
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(ellipse_at_74%_8%,rgba(19,76,125,0.24),transparent_36%),radial-gradient(ellipse_at_8%_35%,rgba(14,64,100,0.14),transparent_34%),linear-gradient(180deg,#050914_0%,#071326_48%,#050a15_100%)]" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[720px] bg-[radial-gradient(ellipse_at_50%_0%,rgba(34,211,238,0.055),transparent_62%)]" />
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        {starPositions.map(([left, top, size], index) => (
+        {starPositions.map(([left, top, size]) => (
           <span
-            key={index}
+            key={`${left}-${top}`}
             className="absolute rounded-full bg-cyan-100/50"
             style={{
               left: `${left}%`,
@@ -339,7 +333,7 @@ export default function CertificationsVault({ credentialGroups }: VaultProps) {
               title="Beyond the technical."
               description={leadership.description}
             />
-            {leadership.credentials.map((credential, index) => (
+            {leadership.credentials.map((credential) => (
               <motion.article
                 key={credential.title}
                 initial={reducedMotion ? false : { opacity: 0, y: 18 }}
