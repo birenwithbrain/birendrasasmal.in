@@ -223,12 +223,39 @@ function CubeScene({ reducedMotion, onReady }: { reducedMotion: boolean; onReady
 }
 
 export function RubiksCube({ reducedMotion = false }: { reducedMotion?: boolean }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [contextLost, setContextLost] = useState(false);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const handleContextLost = (event: Event) => {
+      event.preventDefault();
+      setContextLost(true);
+    };
+    const handleContextRestored = () => setContextLost(false);
+
+    canvas.addEventListener("webglcontextlost", handleContextLost, false);
+    canvas.addEventListener("webglcontextrestored", handleContextRestored, false);
+
+    return () => {
+      canvas.removeEventListener("webglcontextlost", handleContextLost);
+      canvas.removeEventListener("webglcontextrestored", handleContextRestored);
+    };
+  }, []);
 
   return (
     <div className="relative mx-auto aspect-square min-h-[300px] w-full max-w-[430px] sm:min-h-[340px] sm:max-w-[470px] lg:min-h-[380px] lg:max-w-[500px]">
       <div className="pointer-events-none absolute inset-[9%] rounded-full bg-cyan-400/35 blur-[90px]" />
       <div className="pointer-events-none absolute inset-[22%] rounded-full bg-teal-300/30 blur-[70px]" />
+      {contextLost && (
+        <div className="pointer-events-none absolute inset-0 z-10" aria-hidden="true">
+          <CubeFallback />
+        </div>
+      )}
       <Canvas
+        ref={canvasRef}
         fallback={<CubeFallback />}
         camera={{ position: [6.2, 5.1, 7.1], fov: 36 }}
         dpr={1}
