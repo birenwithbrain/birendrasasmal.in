@@ -50,10 +50,13 @@ export default function ProjectCard({ href, children, className = "" }: ProjectC
       onPointerLeave={resetPointer}
       className="group relative isolate"
     >
-      <Link href={href} className={`relative block overflow-hidden ${className}`}>
+      <Link
+        href={href}
+        className={`relative grid overflow-hidden backdrop-blur-md ${className}`}
+      >
         <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0" style={spotlightStyle} />
         <div aria-hidden="true" className="pointer-events-none absolute inset-px z-0 rounded-[inherit] border border-white/[0.035] opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-        <div className="relative z-10">{children}</div>
+        {children}
       </Link>
     </motion.div>
   );
