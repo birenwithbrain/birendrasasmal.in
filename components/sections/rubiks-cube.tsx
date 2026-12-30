@@ -91,7 +91,8 @@ function CubeFallback() {
     </div>
   );
 }
-\nfunction CubeScene({ reducedMotion }: { reducedMotion: boolean }) {
+
+function CubeScene({ reducedMotion }: { reducedMotion: boolean }) {
   const root = useRef<Group>(null);
   const activePivot = useRef<Group | null>(null);
   const cubies = useRef<Mesh[]>([]);
@@ -221,7 +222,8 @@ export function RubiksCube({ reducedMotion = false }: { reducedMotion?: boolean 
       <div className="pointer-events-none absolute inset-[9%] rounded-full bg-cyan-400/35 blur-[90px]" />
       <div className="pointer-events-none absolute inset-[22%] rounded-full bg-teal-300/30 blur-[70px]" />
       <Canvas
-        fallback={<CubeFallback />}\n        camera={{ position: [6.2, 5.1, 7.1], fov: 36 }}
+        fallback={<CubeFallback />}
+        camera={{ position: [6.2, 5.1, 7.1], fov: 36 }}
         dpr={1}
         gl={{ alpha: true, antialias: false, powerPreference: "default" }}
         className="!absolute inset-0 h-full w-full"
