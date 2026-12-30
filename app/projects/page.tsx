@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import ProjectCard from "@/components/projects/project-card";
 import { ArrowUpRight } from "lucide-react";
 import ProjectsIntro from "@/components/projects/projects-intro";
+import ProjectsOcean from "@/components/projects/projects-ocean";
 import { projects } from "@/data/projects";
 
 export const metadata: Metadata = {
@@ -126,15 +127,7 @@ function ProjectVisual({ slug }: { slug: string }) {
 export default function ProjectsPage() {
   return (
     <main className="relative isolate min-h-screen overflow-hidden bg-[#020914] text-slate-100 selection:bg-cyan-300/30 selection:text-white">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(180deg,#0b4562_0%,#0a3854_13%,#082b45_30%,#061d34_52%,#041426_72%,#020b17_88%,#01050d_100%)]" />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[780px] overflow-hidden"
-      >
-        <div className="absolute inset-0 bg-[url('/images/underwater-surface.webp')] bg-cover bg-[center_ top] bg-no-repeat opacity-90" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(2,9,20,0.02)_0%,rgba(3,20,37,0.08)_34%,rgba(4,20,38,0.48)_66%,#061d34_100%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(73,190,220,0.18),transparent_66%)]" />
-      </div>
+      <ProjectsOcean />
 
       <div className="relative z-10"><ProjectsIntro />
 
