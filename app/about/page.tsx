@@ -34,7 +34,10 @@ export default function AboutPage() {
           <h2 className="mb-5 max-w-[700px] text-[clamp(2rem,5vw,2.9rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-white lg:mb-6 lg:text-[clamp(1.45rem,2vw,2.25rem)]">
             Cloud &amp; DevOps enthusiast building practical solutions through curiosity.
           </h2>
-          <Link href="/resume" className="group mt-7 inline-flex items-center gap-3 border-b border-white/55 pb-2 text-sm font-medium tracking-wide text-white transition-colors hover:border-white hover:text-cyan-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white lg:text-xs">
+          <Link href="/resume" className="group mt-5 lg:hidden inline-flex items-center gap-3 border-b border-white/55 pb-2 text-sm font-medium tracking-wide text-white transition-colors hover:border-white hover:text-cyan-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white lg:text-xs">
+            View Resume <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Link>
+          <Link href="/resume" className="group mb-5 mt-0 hidden items-center gap-3 border-b border-white/55 pb-2 text-xs font-medium tracking-wide text-white transition-colors hover:border-white hover:text-cyan-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white lg:mb-6 lg:mt-0 lg:inline-flex">
             View Resume <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
           <p className="max-w-[620px] text-sm leading-7 text-cyan-50/85 sm:text-base sm:leading-8 lg:text-sm lg:leading-[1.9] xl:text-base">
