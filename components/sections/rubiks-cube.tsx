@@ -224,13 +224,15 @@ function CubeScene({ reducedMotion, onReady }: { reducedMotion: boolean; onReady
 
 export function RubiksCube({ reducedMotion = false }: { reducedMotion?: boolean }) {
   const [sceneReady, setSceneReady] = useState(false);
+  const [rendererReady, setRendererReady] = useState(false);
+  const [contextLost, setContextLost] = useState(false);
 
   return (
     <div className="relative mx-auto aspect-square min-h-[300px] w-full max-w-[430px] sm:min-h-[340px] sm:max-w-[470px] lg:min-h-[380px] lg:max-w-[500px]">
       <div className="pointer-events-none absolute inset-[9%] rounded-full bg-cyan-400/35 blur-[90px]" />
       <div className="pointer-events-none absolute inset-[22%] rounded-full bg-teal-300/30 blur-[70px]" />
       <div
-        className={`pointer-events-none absolute inset-0 z-10 transition-opacity duration-500 ${sceneReady ? "opacity-0" : "opacity-100"}`}
+        className={`pointer-events-none absolute inset-0 z-10 transition-opacity duration-500 ${sceneReady && rendererReady && !contextLost ? "opacity-0" : "opacity-100"}`}
         aria-hidden="true"
       >
         <CubeFallback />
@@ -243,6 +245,22 @@ export function RubiksCube({ reducedMotion = false }: { reducedMotion?: boolean 
         className="!absolute inset-0 h-full w-full"
         onCreated={({ gl }) => {
           gl.setClearColor("#020a12", 0);
+          const canvas = gl.domElement;
+          const handleContextLost = (event: Event) => {
+            event.preventDefault();
+            setContextLost(true);
+          };
+          const handleContextRestored = () => {
+            setContextLost(false);
+            setRendererReady(true);
+          };
+          canvas.addEventListener("webglcontextlost", handleContextLost, false);
+          canvas.addEventListener("webglcontextrestored", handleContextRestored, false);
+          setRendererReady(true);
+          return () => {
+            canvas.removeEventListener("webglcontextlost", handleContextLost);
+            canvas.removeEventListener("webglcontextrestored", handleContextRestored);
+          };
         }}
       >
         <ambientLight intensity={1.15} />
