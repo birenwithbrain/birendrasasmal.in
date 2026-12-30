@@ -59,29 +59,32 @@ export default function ProjectsOcean() {
       </motion.div>
 
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[2] overflow-hidden">
-        {[8, 19, 31, 44, 57, 69, 81, 93].map((left, index) => (
-          <motion.span
-            key={left}
-            className="absolute bottom-[-18px] rounded-full border border-cyan-100/65 bg-cyan-100/10 shadow-[0_0_10px_rgba(103,232,249,0.16)]"
-            style={{
-              left: `${left}%`,
-              width: 4 + (index % 3) * 2,
-              height: 4 + (index % 3) * 2,
-            }}
-            animate={{
-              y: ["0vh", "-112vh"],
-              x: [0, index % 2 ? 16 : -12, 0],
-              opacity: [0, 0.7, 0.5, 0],
-              scale: [0.8, 1.1, 0.9],
-            }}
-            transition={{
-              duration: 13 + index * 1.7,
-              delay: index * 1.6,
-              repeat: Infinity,
-              ease: "linear",
-            }}
-          />
-        ))}
+        {[7, 15, 24, 34, 45, 56, 66, 76, 86, 94, 29, 72, 51, 11].map((left, index) => {
+          const size = [9, 13, 7, 16, 10, 6, 14, 8, 12, 7, 18, 9, 11, 15][index];
+          return (
+            <motion.span
+              key={left}
+              className="absolute bottom-[-28px] rounded-full border border-cyan-50/75 bg-[radial-gradient(circle_at_32%_27%,rgba(255,255,255,0.9)_0%,rgba(165,243,252,0.48)_12%,rgba(34,211,238,0.13)_42%,rgba(8,145,178,0.04)_72%)] shadow-[0_0_12px_rgba(103,232,249,0.22),inset_-2px_-3px_5px_rgba(34,211,238,0.16)]"
+              style={{
+                left: `${left}%`,
+                width: size,
+                height: size,
+              }}
+              animate={{
+                y: ["0vh", "-115vh"],
+                x: [0, index % 2 ? 22 : -18, index % 2 ? -8 : 12, 0],
+                opacity: [0, 0.82, 0.68, 0],
+                scale: [0.82, 1.08, 0.94],
+              }}
+              transition={{
+                duration: 15 + (index % 5) * 2.4,
+                delay: index * 1.15,
+                repeat: Infinity,
+                ease: "linear",
+              }}
+            />
+          );
+        })}
       </div>
     </>
   );
