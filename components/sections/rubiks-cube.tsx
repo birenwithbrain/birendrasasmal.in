@@ -224,6 +224,7 @@ function CubeScene({ reducedMotion, onReady }: { reducedMotion: boolean; onReady
 
 export function RubiksCube({ reducedMotion = false }: { reducedMotion?: boolean }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const [sceneReady, setSceneReady] = useState(false);
   const [contextLost, setContextLost] = useState(false);
 
   useEffect(() => {
@@ -249,14 +250,13 @@ export function RubiksCube({ reducedMotion = false }: { reducedMotion?: boolean 
     <div className="relative mx-auto aspect-square min-h-[300px] w-full max-w-[430px] sm:min-h-[340px] sm:max-w-[470px] lg:min-h-[380px] lg:max-w-[500px]">
       <div className="pointer-events-none absolute inset-[9%] rounded-full bg-cyan-400/35 blur-[90px]" />
       <div className="pointer-events-none absolute inset-[22%] rounded-full bg-teal-300/30 blur-[70px]" />
-      {contextLost && (
+      {(!sceneReady || contextLost) && (
         <div className="pointer-events-none absolute inset-0 z-10" aria-hidden="true">
           <CubeFallback />
         </div>
       )}
       <Canvas
         ref={canvasRef}
-        fallback={<CubeFallback />}
         camera={{ position: [6.2, 5.1, 7.1], fov: 36 }}
         dpr={1}
         gl={{ alpha: true, antialias: false, powerPreference: "default" }}
@@ -269,7 +269,7 @@ export function RubiksCube({ reducedMotion = false }: { reducedMotion?: boolean 
         <directionalLight position={[5, 7, 6]} intensity={3.2} color="#d8faff" />
         <pointLight position={[-4, 1, 3]} intensity={32} distance={12} color="#18c9f2" />
         <pointLight position={[3, -3, -4]} intensity={24} distance={10} color="#087eae" />
-        <CubeScene reducedMotion={reducedMotion} onReady={() => undefined} />
+        <CubeScene reducedMotion={reducedMotion} onReady={() => setSceneReady(true)} />
       </Canvas>
     </div>
   );
