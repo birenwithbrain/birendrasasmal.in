@@ -2,7 +2,7 @@
 
 **Branch:** `feature/certifications-digital-vault`  
 **Design direction:** Orbital environment · Balanced interaction  
-**Status:** Planning and architecture audit complete; immersive scene implementation not yet started.
+**Status:** Stage 1 orbital environment prototype committed; awaiting local build and visual review.
 
 ## Objective
 
@@ -26,9 +26,11 @@ Verified:
 - `@react-three/fiber`, `three`, and `@types/three` are declared in `package.json`.
 - Existing credential groups contain 12 records and real verification links.
 - Current implementation is a flat layout and does not contain an actual 3D scene.
-- `package-lock.json` does not currently include the Three.js dependencies declared in `package.json`. Resolve this manifest/lockfile mismatch before relying on clean installs or CI. Do not upgrade Next.js or unrelated packages as part of this work.
+- Three.js dependencies are declared in `package.json` and installed locally at the declared versions. The lockfile was synchronized and committed. Do not upgrade Next.js or unrelated packages as part of this work.
 
 ### Step 1 — Orbital environment prototype
+**Status:** Implemented in the branch; local build and visual review pending.
+
 **Scope:** environment only. Do not build all credential sections yet.
 
 Build a real React Three Fiber scene with:
