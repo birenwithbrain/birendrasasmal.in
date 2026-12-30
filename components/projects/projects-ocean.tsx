@@ -6,6 +6,16 @@ import { useState, useEffect } from "react";
 export default function ProjectsOcean() {
   const { scrollYProgress } = useScroll();
   const [showBubbles, setShowBubbles] = useState(false);
+  const [isMobile, setIsMobile] = useState(true);
+
+  useEffect(() => {
+    const mediaQuery = window.matchMedia("(max-width: 767px)");
+    const updateViewport = () => setIsMobile(mediaQuery.matches);
+    updateViewport();
+    mediaQuery.addEventListener("change", updateViewport);
+
+    return () => mediaQuery.removeEventListener("change", updateViewport);
+  }, []);
 
   useEffect(() => {
     const updateBubbleVisibility = () => setShowBubbles(window.scrollY > 180);
@@ -68,12 +78,15 @@ export default function ProjectsOcean() {
       </motion.div>
 
       <div aria-hidden="true" className={`pointer-events-none fixed inset-0 z-[2] overflow-hidden transition-opacity duration-700 ${showBubbles ? "opacity-100" : "opacity-0"}`}>
-        {[3, 7, 11, 16, 22, 29, 38, 49, 58, 67, 76, 84, 90, 95, 98, 5, 13, 20, 81, 88, 96, 25, 73, 34].map((left, index) => {
+        {(isMobile
+          ? [3, 11, 22, 38, 67, 84, 95, 25]
+          : [3, 7, 11, 16, 22, 29, 38, 49, 58, 67, 76, 84, 90, 95, 98, 5, 13, 20, 81, 88, 96, 25, 73, 34]
+        ).map((left, index) => {
           const size = [9, 13, 7, 16, 10, 6, 14, 8, 12, 7, 18, 9, 11, 15, 8, 12, 6, 15, 10, 7, 13, 9, 16, 11][index];
           return (
             <motion.span
               key={left}
-              className="absolute bottom-[-28px] rounded-full border border-cyan-50/75 bg-[radial-gradient(circle_at_32%_27%,rgba(255,255,255,0.9)_0%,rgba(165,243,252,0.48)_12%,rgba(34,211,238,0.13)_42%,rgba(8,145,178,0.04)_72%)] shadow-[0_0_12px_rgba(103,232,249,0.22),inset_-2px_-3px_5px_rgba(34,211,238,0.16)]"
+              className={`absolute bottom-[-28px] rounded-full border border-cyan-50/75 bg-[radial-gradient(circle_at_32%_27%,rgba(255,255,255,0.9)_0%,rgba(165,243,252,0.48)_12%,rgba(34,211,238,0.13)_42%,rgba(8,145,178,0.04)_72%)] ${isMobile ? "shadow-[0_0_5px_rgba(103,232,249,0.14),inset_-1px_-2px_3px_rgba(34,211,238,0.12)]" : "shadow-[0_0_12px_rgba(103,232,249,0.22),inset_-2px_-3px_5px_rgba(34,211,238,0.16)]"}`}
               style={{
                 left: `${left}%`,
                 width: size,
@@ -86,7 +99,7 @@ export default function ProjectsOcean() {
                 scale: [0.82, 1.08, 0.94],
               }}
               transition={{
-                duration: 15 + (index % 5) * 2.4,
+                duration: (isMobile ? 19 : 15) + (index % 5) * (isMobile ? 2.8 : 2.4),
                 delay: index * 1.15,
                 repeat: Infinity,
                 ease: "linear",
