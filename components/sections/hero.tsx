@@ -12,7 +12,7 @@ export function Hero() {
   return (
     <section className="relative isolate min-h-[calc(100svh-76px)] overflow-hidden bg-[#020a12] font-sans text-white lg:h-[calc(100svh-76px)] lg:min-h-[620px]">
       <div
-        className="pointer-events-none absolute inset-0 bg-[url('/images/hero-background.webp')] bg-cover bg-center"
+        className="pointer-events-none absolute inset-0 bg-[url('/images/hero-background.webp')] bg-[length:100%_100%] bg-center bg-no-repeat"
         aria-hidden="true"
       />
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#020a12]/25 via-transparent to-transparent" />
