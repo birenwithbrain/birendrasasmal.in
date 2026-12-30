@@ -27,7 +27,7 @@ export default function AboutPage() {
             View Resume <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
         </div>
-        <div aria-hidden="true" className="pointer-events-none absolute bottom-[7%] left-[29%] right-[-7%] top-0 z-0 sm:left-[34%] lg:left-[36%]">
+        <div aria-hidden="true" className="pointer-events-none absolute bottom-[7%] left-[29%] right-[-7%] top-0 z-0 translate-x-[3%] sm:left-[34%] lg:left-[36%]">
           <img
             src="/images/hero-profile-photo.png"
             alt=""
