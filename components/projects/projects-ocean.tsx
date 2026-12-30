@@ -1,9 +1,18 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
+import { useState, useEffect } from "react";
 
 export default function ProjectsOcean() {
   const { scrollYProgress } = useScroll();
+  const [showBubbles, setShowBubbles] = useState(false);
+
+  useEffect(() => {
+    const updateBubbleVisibility = () => setShowBubbles(window.scrollY > 180);
+    updateBubbleVisibility();
+    window.addEventListener("scroll", updateBubbleVisibility, { passive: true });
+    return () => window.removeEventListener("scroll", updateBubbleVisibility);
+  }, []);
 
   const surfaceOpacity = useTransform(
     scrollYProgress,
@@ -58,7 +67,7 @@ export default function ProjectsOcean() {
         <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#01050d] to-transparent" />
       </motion.div>
 
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[2] overflow-hidden">
+      <div aria-hidden="true" className={`pointer-events-none fixed inset-0 z-[2] overflow-hidden transition-opacity duration-700 ${showBubbles ? "opacity-100" : "opacity-0"}`}>
         {[3, 7, 11, 16, 22, 29, 38, 49, 58, 67, 76, 84, 90, 95, 98, 5, 13, 20, 81, 88, 96, 25, 73, 34].map((left, index) => {
           const size = [9, 13, 7, 16, 10, 6, 14, 8, 12, 7, 18, 9, 11, 15, 8, 12, 6, 15, 10, 7, 13, 9, 16, 11][index];
           return (
