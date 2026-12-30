@@ -133,3 +133,8 @@
   0% { transform: rotateX(-22deg) rotateY(0deg); }
   100% { transform: rotateX(-22deg) rotateY(360deg); }
 }
+
+@keyframes cube-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
