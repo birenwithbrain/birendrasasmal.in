@@ -131,10 +131,11 @@ function ProjectVisual({ slug }: { slug: string }) {
 
 export default function ProjectsPage() {
   return (
-    <main className="relative min-h-screen overflow-hidden bg-[#050914] text-slate-100 selection:bg-cyan-300/30 selection:text-white">
-      <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[760px] bg-[radial-gradient(ellipse_at_50%_0%,rgba(30,91,150,0.24),transparent_68%)]" />
+    <main className="relative isolate min-h-screen overflow-hidden bg-[#020914] text-slate-100 selection:bg-cyan-300/30 selection:text-white">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(180deg,#0b4562_0%,#0a3854_13%,#082b45_30%,#061d34_52%,#041426_72%,#020b17_88%,#01050d_100%)]" />
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 z-0 h-[720px] bg-[radial-gradient(ellipse_at_50%_0%,rgba(73,190,220,0.22),transparent_68%)]" />
 
-      <ProjectsIntro />
+      <div className="relative z-10"><ProjectsIntro />
 
       <section id="featured-work" className="mx-auto max-w-7xl scroll-mt-24 px-6 pb-28">
         <div className="mb-8 flex items-center justify-between border-b border-white/10 pb-4">
@@ -180,6 +181,7 @@ export default function ProjectsPage() {
           ))}
         </div>
       </section>
+      </div>
     </main>
   );
 }
