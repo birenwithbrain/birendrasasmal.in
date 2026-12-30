@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import ProjectCard from "@/components/projects/project-card";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import ProjectsIntro from "@/components/projects/projects-intro";
 import { projects } from "@/data/projects";
@@ -151,10 +151,10 @@ export default function ProjectsPage() {
 
         <div className="space-y-8">
           {featuredProjects.map((project, index) => (
-            <Link
+            <ProjectCard
               key={project.slug}
               href={`/projects/${project.slug}`}
-              className="group grid gap-6 rounded-3xl border border-white/10 bg-[#0a1422]/80 p-4 transition-colors duration-300 hover:border-cyan-200/30 hover:bg-[#0d1b2d] md:grid-cols-2 md:gap-8 md:p-6"
+              className="group grid gap-6 rounded-3xl border border-white/10 bg-[#091827]/65 p-4 shadow-[0_24px_80px_rgba(0,0,0,0.18)] backdrop-blur-xl transition-colors duration-500 hover:border-cyan-200/30 hover:bg-[#0d2032]/80 md:grid-cols-2 md:gap-8 md:p-6"
             >
               <div className={index % 2 === 1 ? "md:order-2" : ""}>
                 <ProjectVisual slug={project.slug} />
@@ -183,7 +183,7 @@ export default function ProjectsPage() {
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
                 </div>
               </div>
-            </Link>
+            </ProjectCard>
           ))}
         </div>
       </section>
@@ -196,10 +196,10 @@ export default function ProjectsPage() {
           </div>
           <div className="grid gap-4 md:grid-cols-2">
             {otherProjects.map((project, index) => (
-              <Link
+              <ProjectCard
                 key={project.slug}
                 href={`/projects/${project.slug}`}
-                className="group rounded-2xl border border-white/10 bg-[#0a1422]/60 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-cyan-200/30 hover:bg-[#0d1b2d] md:p-8"
+                className="group rounded-2xl border border-white/10 bg-[#091827]/55 p-6 shadow-[0_20px_70px_rgba(0,0,0,0.16)] backdrop-blur-xl transition-colors duration-500 hover:border-cyan-200/30 hover:bg-[#0d2032]/75 md:p-8"
               >
                 <div className="flex items-center justify-between gap-3">
                   <span className="font-mono text-[10px] tracking-[0.18em] text-cyan-200/75">{project.category.toUpperCase()}</span>
@@ -215,7 +215,7 @@ export default function ProjectsPage() {
                 <div className="mt-8 flex items-center gap-2 text-sm font-medium">
                   View project <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
                 </div>
-              </Link>
+              </ProjectCard>
             ))}
           </div>
         </section>
