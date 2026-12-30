@@ -34,16 +34,16 @@ export default function AboutPage() {
           <h2 className="mb-5 max-w-[700px] text-[clamp(2rem,5vw,2.9rem)] font-semibold leading-[1.08] tracking-[-0.035em] text-white lg:mb-6 lg:text-[clamp(1.45rem,2vw,2.25rem)]">
             Cloud &amp; DevOps enthusiast building practical solutions through curiosity.
           </h2>
-          <p className="max-w-[620px] text-sm leading-7 text-cyan-50/85 sm:text-base sm:leading-8 lg:text-sm lg:leading-[1.9] xl:text-base">
-            I&apos;m Birendra, focused on cloud infrastructure, DevOps, and automation. I learn by building practical labs, experimenting with cloud services and deployment workflows, and documenting what I discover. This portfolio brings together the projects I build and the lessons behind them.
-          </p>
           <Link href="/resume" className="group mt-7 inline-flex items-center gap-3 border-b border-white/55 pb-2 text-sm font-medium tracking-wide text-white transition-colors hover:border-white hover:text-cyan-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white lg:text-xs">
             View Resume <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
+          <p className="max-w-[620px] text-sm leading-7 text-cyan-50/85 sm:text-base sm:leading-8 lg:text-sm lg:leading-[1.9] xl:text-base">
+            I&apos;m Birendra, focused on cloud infrastructure, DevOps, and automation. I learn by building practical labs, experimenting with cloud services and deployment workflows, and documenting what I discover. This portfolio brings together the projects I build and the lessons behind them.
+          </p>
         </div>
 
         <div className="relative z-10 order-1 mt-0 lg:order-2 lg:mt-0">
-          <h1 className="text-[clamp(3.2rem,13vw,5.5rem)] font-semibold leading-[0.82] tracking-[-0.085em] text-white lg:whitespace-nowrap lg:text-[clamp(3.1rem,12.8vw,12.5rem)]">
+          <h1 className="hidden text-[clamp(3.2rem,13vw,5.5rem)] font-semibold leading-[0.82] tracking-[-0.085em] text-white lg:block lg:whitespace-nowrap lg:text-[clamp(3.1rem,12.8vw,12.5rem)]">
             Birendra Sasmal
           </h1>
           <div className="mt-5 hidden flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-4 text-[10px] tracking-[0.16em] text-cyan-50/55 sm:flex lg:mt-8 lg:text-xs">
