@@ -2,9 +2,9 @@ import Link from "next/link";
 
 export function Footer() {
   return (
-    <footer className="border-t border-border">
+    <footer className="border-t border-white/[0.06] bg-black text-white">
       <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 py-8 md:flex-row md:items-center md:justify-between">
-        <p className="text-sm text-muted-foreground">
+        <p className="text-sm text-white/55">
           © {new Date().getFullYear()} Birendra Sasmal. All rights reserved.
         </p>
 
@@ -13,7 +13,7 @@ export function Footer() {
             href="https://github.com/birenwithbrain/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+            className="text-sm text-white/55 transition-colors hover:text-white"
           >
             GitHub
           </Link>
@@ -22,7 +22,7 @@ export function Footer() {
             href="https://www.linkedin.com/in/birendra-sasmal/"
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+            className="text-sm text-white/55 transition-colors hover:text-white"
           >
             LinkedIn
           </Link>
