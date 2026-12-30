@@ -244,8 +244,6 @@ export function RubiksCube({ reducedMotion = false }: { reducedMotion?: boolean 
 
   return (
     <div className="relative mx-auto aspect-square min-h-[300px] w-full max-w-[430px] sm:min-h-[340px] sm:max-w-[470px] lg:min-h-[380px] lg:max-w-[500px]">
-      <div className="pointer-events-none absolute inset-[9%] rounded-full bg-cyan-400/35 blur-[90px]" />
-      <div className="pointer-events-none absolute inset-[22%] rounded-full bg-teal-300/30 blur-[70px]" />
       {contextLost && (
         <div className="pointer-events-none absolute inset-0 z-10" aria-hidden="true">
           <CubeFallback />
