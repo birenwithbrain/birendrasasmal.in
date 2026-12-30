@@ -130,38 +130,31 @@ function ProjectVisual({ slug }: { slug: string }) {
 }
 
 export default function ProjectsPage() {
-  const featuredProjects = projects.filter((project) =>
-    featuredSlugs.includes(project.slug),
-  );
-  const otherProjects = projects.filter(
-    (project) => !featuredSlugs.includes(project.slug),
-  );
-
   return (
     <main className="relative min-h-screen overflow-hidden bg-[#050914] text-slate-100 selection:bg-cyan-300/30 selection:text-white">
       <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[760px] bg-[radial-gradient(ellipse_at_50%_0%,rgba(30,91,150,0.24),transparent_68%)]" />
 
       <ProjectsIntro />
 
-      <section id="featured-work" className="mx-auto max-w-7xl scroll-mt-24 px-6 pb-24">
+      <section id="featured-work" className="mx-auto max-w-7xl scroll-mt-24 px-6 pb-28">
         <div className="mb-8 flex items-center justify-between border-b border-white/10 pb-4">
-          <h2 className="font-mono text-xs tracking-[0.2em] text-slate-400">FEATURED WORK</h2>
-          <span className="font-mono text-xs text-slate-500">01 — 03</span>
+          <h2 className="font-mono text-xs tracking-[0.2em] text-slate-400">SELECTED PROJECTS</h2>
+          <span className="font-mono text-xs text-slate-500">01 — {String(projects.length).padStart(2, "0")}</span>
         </div>
 
-        <div className="space-y-8">
-          {featuredProjects.map((project, index) => (
+        <div className="space-y-8 md:space-y-10">
+          {projects.map((project, index) => (
             <ProjectCard
               key={project.slug}
               href={`/projects/${project.slug}`}
-              className="group grid gap-6 rounded-3xl border border-white/10 bg-[#091827]/65 p-4 shadow-[0_24px_80px_rgba(0,0,0,0.18)] backdrop-blur-xl transition-colors duration-500 hover:border-cyan-200/30 hover:bg-[#0d2032]/80 md:grid-cols-2 md:gap-8 md:p-6"
+              className="group grid gap-6 rounded-3xl border border-cyan-100/[0.12] bg-[#0a1b2b]/55 p-4 shadow-[0_24px_80px_rgba(0,0,0,0.22)] backdrop-blur-md transition-colors duration-500 hover:border-cyan-200/30 hover:bg-[#0d2032]/70 md:grid-cols-2 md:items-center md:gap-8 md:p-6"
             >
               <div className={index % 2 === 1 ? "md:order-2" : ""}>
                 <ProjectVisual slug={project.slug} />
               </div>
               <div className={`flex flex-col justify-center px-2 py-5 md:px-5 md:py-8 ${index % 2 === 1 ? "md:order-1" : ""}`}>
                 <div className="flex flex-wrap items-center gap-3 font-mono text-[10px] tracking-[0.16em] text-cyan-200/75">
-                  <span>{projectNotes[project.slug]}</span>
+                  <span>{projectNotes[project.slug] ?? project.category.toUpperCase()}</span>
                   <span className="h-1 w-1 rounded-full bg-white/30" />
                   <span className="text-slate-400">{project.status.toUpperCase()}</span>
                 </div>
@@ -173,12 +166,12 @@ export default function ProjectsPage() {
                 </p>
                 <div className="mt-7 flex flex-wrap gap-2">
                   {project.technologies.slice(0, 4).map((technology) => (
-                    <span key={technology} className="rounded-full border border-white/10 px-3 py-1.5 text-xs text-slate-400">
+                    <span key={technology} className="rounded-full border border-white/10 bg-white/[0.025] px-3 py-1.5 text-xs text-slate-400 backdrop-blur-sm">
                       {technology}
                     </span>
                   ))}
                 </div>
-                <div className="mt-9 flex items-center gap-2 text-sm font-medium">
+                <div className="mt-9 flex items-center gap-2 text-sm font-medium text-slate-100">
                   Explore case study
                   <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
                 </div>
@@ -187,39 +180,6 @@ export default function ProjectsPage() {
           ))}
         </div>
       </section>
-
-      {otherProjects.length > 0 && (
-        <section className="mx-auto max-w-7xl px-6 pb-28">
-          <div className="mb-8 flex items-center justify-between border-b border-white/10 pb-4">
-            <h2 className="font-mono text-xs tracking-[0.2em] text-slate-400">MORE EXPERIMENTS & BUILDS</h2>
-            <ArrowDownRight className="h-4 w-4 text-slate-400" />
-          </div>
-          <div className="grid gap-4 md:grid-cols-2">
-            {otherProjects.map((project, index) => (
-              <ProjectCard
-                key={project.slug}
-                href={`/projects/${project.slug}`}
-                className="group rounded-2xl border border-white/10 bg-[#091827]/55 p-6 shadow-[0_20px_70px_rgba(0,0,0,0.16)] backdrop-blur-xl transition-colors duration-500 hover:border-cyan-200/30 hover:bg-[#0d2032]/75 md:p-8"
-              >
-                <div className="flex items-center justify-between gap-3">
-                  <span className="font-mono text-[10px] tracking-[0.18em] text-cyan-200/75">{project.category.toUpperCase()}</span>
-                  <span className="text-xs text-slate-400">{project.status}</span>
-                </div>
-                <h3 className="mt-7 text-2xl font-semibold tracking-tight">{project.title}</h3>
-                <p className="mt-3 text-sm leading-7 text-slate-400">{project.tagline}</p>
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {project.technologies.slice(0, 4).map((technology) => (
-                    <span key={technology} className="rounded-full border border-white/10 px-3 py-1.5 text-xs text-slate-400">{technology}</span>
-                  ))}
-                </div>
-                <div className="mt-8 flex items-center gap-2 text-sm font-medium">
-                  View project <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
-                </div>
-              </ProjectCard>
-            ))}
-          </div>
-        </section>
-      )}
     </main>
   );
 }
