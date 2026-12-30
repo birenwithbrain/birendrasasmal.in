@@ -23,8 +23,8 @@ function NavigationLinks() {
 
 export function Navbar() {
   return (
-    <header className="relative z-30 border-b border-white/[0.06] bg-[#020a12] text-white">
-      <div className="mx-auto flex min-h-[76px] max-w-[1536px] items-center justify-between gap-6 px-6 py-3 sm:px-10 lg:px-20">
+    <header className="relative z-30 h-[76px] border-b border-white/[0.06] bg-[#020a12] text-white">
+      <div className="mx-auto flex h-full min-h-0 max-w-[1536px] items-center justify-between gap-6 px-6 sm:px-10 lg:px-20">
         <Link
           href="/"
           aria-label="Birendra Sasmal, home"
