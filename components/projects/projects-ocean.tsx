@@ -34,11 +34,11 @@ export default function ProjectsOcean() {
         className="pointer-events-none fixed inset-0 z-0 overflow-hidden bg-[#020914]"
       >
         <motion.div
-          className="absolute inset-0 bg-[url('/images/surface-horizon.webp')] bg-cover bg-center"
+          className="absolute inset-0 bg-[url('/images/surface-horizon.webp')] bg-cover bg-center md:bg-center"
           style={{ opacity: surfaceOpacity }}
         />
         <motion.div
-          className="absolute inset-0 bg-[url('/images/deep-underwater.webp')] bg-cover bg-center"
+          className="absolute inset-0 bg-[url('/images/deep-underwater.webp')] bg-cover bg-center md:bg-center"
           style={{ opacity: deepOpacity }}
         />
         <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(1,12,26,0.38)_0%,rgba(2,14,30,0.2)_28%,rgba(2,12,27,0.68)_68%,#020914_100%)]" />
@@ -54,7 +54,7 @@ export default function ProjectsOcean() {
         <img
           src="/images/seabed-cutout.png"
           alt=""
-          className="absolute inset-x-0 bottom-0 h-full w-full object-cover object-bottom"
+          className="absolute inset-x-0 bottom-0 h-full w-full object-cover object-bottom object-center"
         />
         <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#01050d] to-transparent" />
       </motion.div>
