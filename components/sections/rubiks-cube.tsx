@@ -15,7 +15,7 @@ type Axis = "x" | "y" | "z";
 type Turn = { axis: Axis; layer: number; direction: 1 | -1 };
 
 const SPACING = 1.035;
-const TURN_DURATION = 0.46;
+const TURN_DURATION = 0.32;
 const SCRAMBLE: Turn[] = [
   { axis: "x", layer: 1, direction: 1 },
   { axis: "y", layer: -1, direction: -1 },
@@ -35,7 +35,7 @@ function makeMaterials(x: number, y: number, z: number) {
     clearcoat: 1,
     clearcoatRoughness: 0.12,
     emissive: new Color("#062c3a"),
-    emissiveIntensity: 0.35,
+    emissiveIntensity: 0.58,
   });
   const sticker = (color: string) =>
     new MeshPhysicalMaterial({
@@ -45,7 +45,7 @@ function makeMaterials(x: number, y: number, z: number) {
       clearcoat: 1,
       clearcoatRoughness: 0.08,
       emissive: new Color(color),
-      emissiveIntensity: 0.42,
+      emissiveIntensity: 0.72,
     });
 
   // BoxGeometry material order: +X, -X, +Y, -Y, +Z, -Z.
@@ -102,7 +102,8 @@ function CubeScene({ reducedMotion }: { reducedMotion: boolean }) {
     if (!group) return;
 
     if (!reducedMotion) {
-      group.rotation.y += delta * 0.12;
+      group.rotation.y += delta * 0.2;
+      group.position.y = Math.sin(state.clock.elapsedTime * 0.8) * 0.07;
       group.rotation.x = -0.28 + Math.sin(state.clock.elapsedTime * 0.22) * 0.025;
     }
 
@@ -184,13 +185,14 @@ function CubeScene({ reducedMotion }: { reducedMotion: boolean }) {
 
 export function RubiksCube({ reducedMotion = false }: { reducedMotion?: boolean }) {
   return (
-    <div className="relative mx-auto aspect-square w-full max-w-[620px]">
-      <div className="pointer-events-none absolute inset-[9%] rounded-full bg-cyan-400/25 blur-[100px]" />
-      <div className="pointer-events-none absolute inset-[22%] rounded-full bg-teal-300/20 blur-[75px]" />
+    <div className="relative mx-auto aspect-square min-h-[280px] w-full max-w-[430px] sm:max-w-[470px] lg:max-w-[500px]">
+      <div className="pointer-events-none absolute inset-[9%] rounded-full bg-cyan-400/35 blur-[90px]" />
+      <div className="pointer-events-none absolute inset-[22%] rounded-full bg-teal-300/30 blur-[70px]" />
       <Canvas
-        camera={{ position: [5.2, 4.2, 6.2], fov: 34 }}
-        dpr={[1, 1.5]}
-        gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }}
+        camera={{ position: [6.2, 5.1, 7.1], fov: 36 }}
+        dpr={1}
+        gl={{ alpha: true, antialias: false, powerPreference: "default" }}
+        className="!absolute inset-0 h-full w-full"
         onCreated={({ gl }) => {
           gl.setClearColor("#020a12", 0);
         }}
