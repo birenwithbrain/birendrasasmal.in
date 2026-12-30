@@ -74,12 +74,6 @@ export function Hero() {
         >
           <div className="relative mx-auto w-full max-w-[500px]">
             <RubiksCube reducedMotion={Boolean(reduceMotion)} />
-            <div className="pointer-events-none absolute right-[1%] top-[14%] z-20 rounded-full border border-cyan-100/20 bg-[#071522]/85 px-3 py-2 font-mono text-[9px] tracking-[0.2em] text-cyan-100/80 shadow-lg backdrop-blur-md">
-              CUBE / {reduceMotion ? "SOLVED" : "SEQUENCE"}
-            </div>
-            <div className="pointer-events-none absolute bottom-[10%] left-[1%] z-20 rounded-full border border-white/10 bg-[#071522]/85 px-3 py-2 font-mono text-[9px] tracking-[0.2em] text-slate-300/80 shadow-lg backdrop-blur-md">
-              27 CUBIES / 3D MOTION
-            </div>
           </div>
         </motion.div>
       </div>
