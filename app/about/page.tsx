@@ -33,8 +33,8 @@ export default function AboutPage() {
             alt=""
             className="h-full w-full object-contain object-top"
             style={{
-              WebkitMaskImage: "linear-gradient(to bottom, black 0%, black 66%, rgba(0,0,0,0.92) 76%, rgba(0,0,0,0.48) 91%, transparent 100%)",
-              maskImage: "linear-gradient(to bottom, black 0%, black 66%, rgba(0,0,0,0.92) 76%, rgba(0,0,0,0.48) 91%, transparent 100%)",
+              WebkitMaskImage: "linear-gradient(to bottom, black 0%, black 48%, rgba(0,0,0,0.94) 59%, rgba(0,0,0,0.68) 73%, rgba(0,0,0,0.28) 88%, transparent 100%)",
+              maskImage: "linear-gradient(to bottom, black 0%, black 48%, rgba(0,0,0,0.94) 59%, rgba(0,0,0,0.68) 73%, rgba(0,0,0,0.28) 88%, transparent 100%)",
                           }}
             draggable={false}
             fetchPriority="high"
