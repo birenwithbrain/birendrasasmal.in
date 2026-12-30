@@ -1,10 +1,14 @@
 "use client";
 
+/* eslint-disable @next/next/no-img-element */
+
 import Link from "next/link";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowRight, UserRound } from "lucide-react";
 
 import { RubiksCube } from "./rubiks-cube";
+
+const portraitFrame = "polygon(14% 0%, 100% 0%, 86% 100%, 0% 100%)";
 
 export function Hero() {
   const reduceMotion = useReducedMotion();
@@ -66,16 +70,66 @@ export function Hero() {
           </div>
         </motion.div>
 
-        <motion.div
-          initial={false}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
-          className="relative min-h-0 lg:-ml-12"
-        >
-          <div className="relative mx-auto w-full max-w-[500px]">
-            <RubiksCube reducedMotion={Boolean(reduceMotion)} />
+        <div className="relative min-h-0 lg:-ml-12">
+          <div className="relative mx-auto aspect-square w-full max-w-[500px]">
+            {/* The portrait sits behind the cube and is uncovered by a diagonal wipe. */}
+            <motion.div
+              initial={reduceMotion ? false : { clipPath: "polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)" }}
+              animate={{ clipPath: portraitFrame }}
+              transition={
+                reduceMotion
+                  ? { duration: 0 }
+                  : { duration: 2.05, delay: 1.15, ease: [0.76, 0, 0.24, 1] }
+              }
+              className="absolute inset-0 overflow-hidden bg-gradient-to-br from-sky-400/10 via-blue-500/5 to-transparent"
+              style={{ clipPath: reduceMotion ? portraitFrame : undefined }}
+            >
+              <img
+                src="/images/hero-profile-photo.png"
+                alt="Birendra Sasmal"
+                className="h-full w-full object-contain object-center"
+                draggable={false}
+              />
+              <div
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-[34%] bg-gradient-to-b from-transparent via-[#020a12]/35 to-[#020a12]/95"
+                aria-hidden="true"
+              />
+            </motion.div>
+
+            {!reduceMotion && (
+              <motion.div
+                initial={{ x: "-145%", opacity: 0 }}
+                animate={{ x: "145%", opacity: [0, 0.9, 0.75, 0] }}
+                transition={{ duration: 1.25, delay: 1.2, ease: [0.65, 0, 0.35, 1] }}
+                className="pointer-events-none absolute inset-y-[-12%] left-0 z-20 w-[42%] rotate-[18deg] bg-gradient-to-r from-transparent via-cyan-100/35 to-sky-300/5 blur-[2px]"
+                aria-hidden="true"
+              />
+            )}
+
+            <motion.div
+              initial={false}
+              animate={
+                reduceMotion
+                  ? { opacity: 0 }
+                  : { opacity: [1, 1, 0], scale: [1, 1, 0.94], y: [0, 0, 8] }
+              }
+              transition={
+                reduceMotion
+                  ? { duration: 0 }
+                  : { duration: 1.05, delay: 2.1, times: [0, 0.35, 1], ease: [0.22, 1, 0.36, 1] }
+              }
+              className="absolute inset-0 z-10"
+              aria-hidden="true"
+            >
+              <RubiksCube reducedMotion={Boolean(reduceMotion)} />
+            </motion.div>
+
+            <div
+              className="pointer-events-none absolute inset-0 z-30 border border-sky-200/10 [clip-path:polygon(14%_0%,100%_0%,86%_100%,0%_100%)]"
+              aria-hidden="true"
+            />
           </div>
-        </motion.div>
+        </div>
       </div>
 
       <div className="absolute bottom-5 right-7 z-20 hidden items-center gap-2 font-mono text-[9px] tracking-[0.2em] text-slate-400/60 md:flex">
