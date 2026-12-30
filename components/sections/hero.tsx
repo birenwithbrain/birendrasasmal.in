@@ -79,7 +79,7 @@ export function Hero() {
               transition={
                 reduceMotion
                   ? { duration: 0 }
-                  : { duration: 2.05, delay: 1.15, ease: [0.76, 0, 0.24, 1] }
+                  : { duration: 2.05, delay: 3.15, ease: [0.76, 0, 0.24, 1] }
               }
               className="absolute inset-0 overflow-hidden bg-gradient-to-br from-sky-400/10 via-blue-500/5 to-transparent"
               style={{ clipPath: reduceMotion ? portraitFrame : undefined }}
@@ -100,7 +100,7 @@ export function Hero() {
               <motion.div
                 initial={{ x: "-145%", opacity: 0 }}
                 animate={{ x: "145%", opacity: [0, 0.9, 0.75, 0] }}
-                transition={{ duration: 1.25, delay: 1.2, ease: [0.65, 0, 0.35, 1] }}
+                transition={{ duration: 1.25, delay: 3.2, ease: [0.65, 0, 0.35, 1] }}
                 className="pointer-events-none absolute inset-y-[-12%] left-0 z-20 w-[42%] rotate-[18deg] bg-gradient-to-r from-transparent via-cyan-100/35 to-sky-300/5 blur-[2px]"
                 aria-hidden="true"
               />
@@ -116,7 +116,7 @@ export function Hero() {
               transition={
                 reduceMotion
                   ? { duration: 0 }
-                  : { duration: 1.05, delay: 2.1, times: [0, 0.35, 1], ease: [0.22, 1, 0.36, 1] }
+                  : { duration: 1.05, delay: 4.1, times: [0, 0.35, 1], ease: [0.22, 1, 0.36, 1] }
               }
               className="absolute inset-0 z-10"
               aria-hidden="true"
