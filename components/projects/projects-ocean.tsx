@@ -59,8 +59,8 @@ export default function ProjectsOcean() {
       </motion.div>
 
       <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[2] overflow-hidden">
-        {[7, 15, 24, 34, 45, 56, 66, 76, 86, 94, 29, 72, 51, 11].map((left, index) => {
-          const size = [9, 13, 7, 16, 10, 6, 14, 8, 12, 7, 18, 9, 11, 15][index];
+        {[3, 7, 11, 16, 22, 29, 38, 49, 58, 67, 76, 84, 90, 95, 98, 5, 13, 20, 81, 88, 96, 25, 73, 34].map((left, index) => {
+          const size = [9, 13, 7, 16, 10, 6, 14, 8, 12, 7, 18, 9, 11, 15, 8, 12, 6, 15, 10, 7, 13, 9, 16, 11][index];
           return (
             <motion.span
               key={left}
