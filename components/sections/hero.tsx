@@ -1,19 +1,10 @@
 "use client";
 
 import Link from "next/link";
-import dynamic from "next/dynamic";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowDown, ArrowRight, UserRound } from "lucide-react";
 
-const RubiksCube = dynamic(
-  () => import("./rubiks-cube").then((module) => module.RubiksCube),
-  {
-    ssr: false,
-    loading: () => (
-      <div className="mx-auto aspect-square w-full max-w-[620px]" aria-hidden="true" />
-    ),
-  },
-);
+import { RubiksCube } from "./rubiks-cube";
 
 export function Hero() {
   const reduceMotion = useReducedMotion();
