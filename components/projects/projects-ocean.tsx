@@ -58,6 +58,42 @@ export default function ProjectsOcean() {
         />
         <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#01050d] to-transparent" />
       </motion.div>
+
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 z-[2] overflow-hidden">
+        {!reduceMotion && (
+          <>
+            <motion.svg
+              viewBox="0 0 180 90"
+              className="absolute left-[-190px] top-[38%] w-28 opacity-70 sm:w-36"
+              animate={{ x: ["0vw", "120vw"], y: [0, -14, 4, 0] }}
+              transition={{ x: { duration: 34, repeat: Infinity, ease: "linear" }, y: { duration: 6, repeat: Infinity, ease: "easeInOut" } }}
+            >
+              <path d="M35 45C57 13 111 12 139 45C111 78 57 77 35 45Z" fill="#38BDF8" fillOpacity=".75" stroke="#B9F5FF" strokeWidth="2"/>
+              <path d="M39 45L9 20C15 42 15 50 9 70L39 45Z" fill="#0E7490" stroke="#67E8F9" strokeWidth="1.5"/>
+              <circle cx="119" cy="38" r="3.5" fill="#061321"/><circle cx="120" cy="37" r="1" fill="#fff"/>
+            </motion.svg>
+            <motion.svg
+              viewBox="0 0 180 90"
+              className="absolute right-[-170px] top-[58%] w-20 opacity-55 sm:w-28"
+              animate={{ x: ["0vw", "-120vw"], y: [0, 10, -5, 0], scaleX: [-1, -1] }}
+              transition={{ x: { duration: 42, repeat: Infinity, ease: "linear" }, y: { duration: 8, repeat: Infinity, ease: "easeInOut" } }}
+            >
+              <path d="M35 45C57 13 111 12 139 45C111 78 57 77 35 45Z" fill="#67E8F9" fillOpacity=".65" stroke="#CFFAFE" strokeWidth="2"/>
+              <path d="M39 45L9 20C15 42 15 50 9 70L39 45Z" fill="#0891B2" stroke="#A5F3FC" strokeWidth="1.5"/>
+              <circle cx="119" cy="38" r="3.5" fill="#061321"/><circle cx="120" cy="37" r="1" fill="#fff"/>
+            </motion.svg>
+            {[12, 23, 38, 67, 82, 91].map((left, index) => (
+              <motion.span
+                key={left}
+                className="absolute bottom-[-12px] h-1 w-1 rounded-full border border-cyan-100/60 bg-cyan-200/20"
+                style={{ left: `${left}%` }}
+                animate={{ y: [0, -window.innerHeight * 0.75], x: [0, index % 2 ? 18 : -14, 0], opacity: [0, 0.65, 0] }}
+                transition={{ duration: 12 + index * 2, delay: index * 1.4, repeat: Infinity, ease: "linear" }}
+              />
+            ))}
+          </>
+        )}
+      </div>
     </>
   );
 }
