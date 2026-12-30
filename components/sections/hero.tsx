@@ -107,7 +107,7 @@ export function Hero() {
             )}
 
             <motion.div
-              initial={false}
+              initial={reduceMotion ? false : { opacity: 1, scale: 1, y: 0 }}
               animate={
                 reduceMotion
                   ? { opacity: 0 }
