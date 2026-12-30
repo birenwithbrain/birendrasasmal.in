@@ -223,9 +223,29 @@ function CubeScene({ reducedMotion, onReady }: { reducedMotion: boolean; onReady
 }
 
 export function RubiksCube({ reducedMotion = false }: { reducedMotion?: boolean }) {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const [sceneReady, setSceneReady] = useState(false);
   const [rendererReady, setRendererReady] = useState(false);
   const [contextLost, setContextLost] = useState(false);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const handleContextLost = (event: Event) => {
+      event.preventDefault();
+      setContextLost(true);
+    };
+    const handleContextRestored = () => setContextLost(false);
+
+    canvas.addEventListener("webglcontextlost", handleContextLost, false);
+    canvas.addEventListener("webglcontextrestored", handleContextRestored, false);
+
+    return () => {
+      canvas.removeEventListener("webglcontextlost", handleContextLost);
+      canvas.removeEventListener("webglcontextrestored", handleContextRestored);
+    };
+  }, []);
 
   return (
     <div className="relative mx-auto aspect-square min-h-[300px] w-full max-w-[430px] sm:min-h-[340px] sm:max-w-[470px] lg:min-h-[380px] lg:max-w-[500px]">
@@ -238,6 +258,7 @@ export function RubiksCube({ reducedMotion = false }: { reducedMotion?: boolean 
         <CubeFallback />
       </div>
       <Canvas
+        ref={canvasRef}
         fallback={<CubeFallback />}
         camera={{ position: [6.2, 5.1, 7.1], fov: 36 }}
         dpr={1}
@@ -245,22 +266,7 @@ export function RubiksCube({ reducedMotion = false }: { reducedMotion?: boolean 
         className="!absolute inset-0 h-full w-full"
         onCreated={({ gl }) => {
           gl.setClearColor("#020a12", 0);
-          const canvas = gl.domElement;
-          const handleContextLost = (event: Event) => {
-            event.preventDefault();
-            setContextLost(true);
-          };
-          const handleContextRestored = () => {
-            setContextLost(false);
-            setRendererReady(true);
-          };
-          canvas.addEventListener("webglcontextlost", handleContextLost, false);
-          canvas.addEventListener("webglcontextrestored", handleContextRestored, false);
           setRendererReady(true);
-          return () => {
-            canvas.removeEventListener("webglcontextlost", handleContextLost);
-            canvas.removeEventListener("webglcontextrestored", handleContextRestored);
-          };
         }}
       >
         <ambientLight intensity={1.15} />
