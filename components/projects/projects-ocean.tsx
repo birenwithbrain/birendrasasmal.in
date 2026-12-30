@@ -87,7 +87,7 @@ export default function ProjectsOcean() {
                 key={left}
                 className="absolute bottom-[-12px] h-1 w-1 rounded-full border border-cyan-100/60 bg-cyan-200/20"
                 style={{ left: `${left}%` }}
-                animate={{ y: [0, -window.innerHeight * 0.75], x: [0, index % 2 ? 18 : -14, 0], opacity: [0, 0.65, 0] }}
+                animate={{ y: [0, -520], x: [0, index % 2 ? 18 : -14, 0], opacity: [0, 0.65, 0] }}
                 transition={{ duration: 12 + index * 2, delay: index * 1.4, repeat: Infinity, ease: "linear" }}
               />
             ))}
