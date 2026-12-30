@@ -1,14 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion } from "framer-motion";
 import { ArrowDown, ArrowRight, UserRound } from "lucide-react";
 
-import { RubiksCube } from "./rubiks-cube";
-
 export function Hero() {
-  const reduceMotion = useReducedMotion();
-
   return (
     <section className="relative isolate min-h-[calc(100svh-76px)] overflow-hidden bg-[#020a12] font-sans text-white lg:h-[calc(100svh-76px)] lg:min-h-[620px]">
       <div
@@ -72,8 +69,16 @@ export function Hero() {
           transition={{ duration: 1, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
           className="relative min-h-0 lg:-ml-12"
         >
-          <div className="relative mx-auto w-full max-w-[500px]">
-            <RubiksCube reducedMotion={Boolean(reduceMotion)} />
+          <div className="relative mx-auto aspect-square min-h-[300px] w-full max-w-[430px] sm:min-h-[340px] sm:max-w-[470px] lg:min-h-[380px] lg:max-w-[500px]">
+            <Image
+              src="/images/hero-profile-photo.avif"
+              alt="Birendra Sasmal"
+              fill
+              preload
+              unoptimized
+              sizes="(max-width: 639px) 90vw, (max-width: 1023px) 470px, 500px"
+              className="object-contain object-center"
+            />
           </div>
         </motion.div>
       </div>
