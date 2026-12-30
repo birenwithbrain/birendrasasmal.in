@@ -60,8 +60,6 @@ export default function ProjectsIntro() {
           <motion.div
             className="pointer-events-none absolute -top-24 right-4 z-10 h-24 w-48 md:-top-28 md:right-12"
             style={{ x: fishX, y: fishY, rotate: fishRotate }}
-            animate={reduceMotion ? undefined : { y: [0, -9, 0], rotate: [0, 3, 0] }}
-            transition={{ duration: 5.5, repeat: Infinity, ease: "easeInOut" }}
           >
             <DeepSeaFish />
           </motion.div>
