@@ -1,7 +1,7 @@
 "use client";
 
 import { Canvas, useFrame } from "@react-three/fiber";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   BoxGeometry,
   Color,
@@ -92,7 +92,7 @@ function CubeFallback() {
   );
 }
 
-function CubeScene({ reducedMotion }: { reducedMotion: boolean }) {
+function CubeScene({ reducedMotion, onReady }: { reducedMotion: boolean; onReady: () => void }) {
   const root = useRef<Group>(null);
   const activePivot = useRef<Group | null>(null);
   const cubies = useRef<Mesh[]>([]);
@@ -100,6 +100,7 @@ function CubeScene({ reducedMotion }: { reducedMotion: boolean }) {
   const turnStarted = useRef(0);
   const pauseUntil = useRef(0);
   const currentTurn = useRef<Turn | null>(null);
+  const readyNotified = useRef(false);
 
   useEffect(() => {
     const group = root.current;
@@ -138,6 +139,11 @@ function CubeScene({ reducedMotion }: { reducedMotion: boolean }) {
       group.rotation.y += delta * 0.2;
       group.position.y = Math.sin(state.clock.elapsedTime * 0.8) * 0.07;
       group.rotation.x = -0.28 + Math.sin(state.clock.elapsedTime * 0.22) * 0.025;
+    }
+
+    if (cubies.current.length === 27 && !readyNotified.current) {
+      readyNotified.current = true;
+      onReady();
     }
 
     if (reducedMotion || cubies.current.length !== 27) return;
@@ -217,10 +223,18 @@ function CubeScene({ reducedMotion }: { reducedMotion: boolean }) {
 }
 
 export function RubiksCube({ reducedMotion = false }: { reducedMotion?: boolean }) {
+  const [sceneReady, setSceneReady] = useState(false);
+
   return (
     <div className="relative mx-auto aspect-square min-h-[300px] w-full max-w-[430px] sm:min-h-[340px] sm:max-w-[470px] lg:min-h-[380px] lg:max-w-[500px]">
       <div className="pointer-events-none absolute inset-[9%] rounded-full bg-cyan-400/35 blur-[90px]" />
       <div className="pointer-events-none absolute inset-[22%] rounded-full bg-teal-300/30 blur-[70px]" />
+      <div
+        className={`pointer-events-none absolute inset-0 z-10 transition-opacity duration-500 ${sceneReady ? "opacity-0" : "opacity-100"}`}
+        aria-hidden="true"
+      >
+        <CubeFallback />
+      </div>
       <Canvas
         fallback={<CubeFallback />}
         camera={{ position: [6.2, 5.1, 7.1], fov: 36 }}
@@ -235,7 +249,7 @@ export function RubiksCube({ reducedMotion = false }: { reducedMotion?: boolean 
         <directionalLight position={[5, 7, 6]} intensity={3.2} color="#d8faff" />
         <pointLight position={[-4, 1, 3]} intensity={32} distance={12} color="#18c9f2" />
         <pointLight position={[3, -3, -4]} intensity={24} distance={10} color="#087eae" />
-        <CubeScene reducedMotion={reducedMotion} />
+        <CubeScene reducedMotion={reducedMotion} onReady={() => setSceneReady(true)} />
       </Canvas>
       <div className="pointer-events-none absolute right-[1%] top-[14%] rounded-full border border-cyan-100/20 bg-[#071522]/85 px-3 py-2 font-mono text-[9px] tracking-[0.2em] text-cyan-100/80 shadow-lg backdrop-blur-md">
         CUBE / {reducedMotion ? "SOLVED" : "SEQUENCE"}
