@@ -1,9 +1,8 @@
 import Link from "next/link";
-import { Github, Linkedin } from "lucide-react";
 
 const socials = [
-  { label: "GitHub", href: "https://github.com/birenwithbrain/", icon: Github },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/birendra-sasmal/", icon: Linkedin },
+  { label: "GitHub", href: "https://github.com/birenwithbrain/" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/birendra-sasmal/" },
 ];
 
 export function Navbar() {
@@ -17,17 +16,10 @@ export function Navbar() {
         >
           BS<span className="text-sky-400">.</span>
         </Link>
-        <div className="flex items-center gap-2">
-          {socials.map(({ label, href, icon: Icon }) => (
-            <a
-              key={label}
-              href={href}
-              target="_blank"
-              rel="noreferrer noopener"
-              aria-label={label}
-              className="grid size-9 place-items-center rounded-full text-slate-300/75 transition-colors hover:bg-white/[0.07] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
-            >
-              <Icon className="size-[17px]" strokeWidth={1.8} />
+        <div className="flex items-center gap-5">
+          {socials.map((item) => (
+            <a key={item.label} href={item.href} target="_blank" rel="noreferrer noopener" className="text-xs font-medium tracking-wide text-slate-300/75 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300">
+              {item.label}
             </a>
           ))}
         </div>
