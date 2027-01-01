@@ -2,9 +2,9 @@
 
 import { useEffect, useRef } from "react";
 
-const PITCH = 4;
-const DOT_RADIUS = 1.25;
-const MAX_PARTICLES = 2400;
+const PITCH = 3;
+const DOT_RADIUS = 1.1;
+const MAX_PARTICLES = 3600;
 const FIELD_RADIUS = 76;
 const PUSH = 5200;
 const STIFFNESS = 115;
