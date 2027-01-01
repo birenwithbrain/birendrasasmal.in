@@ -38,6 +38,11 @@ export const credentialGroups: CredentialGroup[] = [
     }],
   },
   {
+    title: "Course Completion",
+    description: "Individual course certificates, listed separately from their parent specializations.",
+    credentials: [
+      { title: "DevSecOps with Multi Cloud", issuer: "NareshIT", category: "Course Completion", description: "Course completion credential for DevSecOps with Multi Cloud.", href: "https://www.linkedin.com/in/birendra-sasmal/overlay/Certifications/1393834492/treasury/?profileId=ACoAAE7yK-oBqqYxP_tcl6ZvIw0NChSBFBPQpKk", linkLabel: "View LinkedIn credential" },
+  {
     title: "Google Specializations",
     description: "Multi-course learning programs completed through Coursera.",
     credentials: [
