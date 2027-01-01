@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { MagneticLink } from "@/components/contact/magnetic-link";
 
 export const metadata: Metadata = {
   title: "Contact | Birendra Sasmal",
@@ -20,38 +21,36 @@ export default function ContactPage() {
         simply talking about cloud and DevOps, feel free to reach out.
       </p>
 
-      <div className="mt-10 flex flex-wrap gap-4">
-        <Link
+      <div className="mt-10 flex flex-wrap items-center gap-1">
+        <MagneticLink
           href="https://github.com/birenwithbrain/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="rounded-md border border-border px-5 py-3 text-sm font-medium transition-colors hover:bg-muted"
+          external
+          className="inline-flex min-h-12 items-center rounded-md border border-border px-5 py-3 text-sm font-medium transition-colors hover:bg-muted"
         >
           GitHub
-        </Link>
+        </MagneticLink>
 
-        <Link
+        <MagneticLink
           href="https://linkedin.com/in/birendra-sasmal"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="rounded-md border border-border px-5 py-3 text-sm font-medium transition-colors hover:bg-muted"
+          external
+          className="inline-flex min-h-12 items-center rounded-md border border-border px-5 py-3 text-sm font-medium transition-colors hover:bg-muted"
         >
           LinkedIn
-        </Link>
+        </MagneticLink>
 
-        <a
+        <MagneticLink
           href="mailto:birendrasasmal13@gmail.com"
-          className="rounded-md bg-foreground px-5 py-3 text-sm font-medium text-background transition-opacity hover:opacity-90"
+          className="inline-flex min-h-12 items-center rounded-md bg-foreground px-5 py-3 text-sm font-medium text-background transition-opacity hover:opacity-90"
         >
           Email Me
-        </a>
+        </MagneticLink>
 
-        <Link
+        <MagneticLink
           href="/resume"
-          className="rounded-md border border-border px-5 py-3 text-sm font-medium transition-colors hover:bg-muted"
+          className="inline-flex min-h-12 items-center rounded-md border border-border px-5 py-3 text-sm font-medium transition-colors hover:bg-muted"
         >
           View Resume
-        </Link>
+        </MagneticLink>
       </div>
     </section>
   );
