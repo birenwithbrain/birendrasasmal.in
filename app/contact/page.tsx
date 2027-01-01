@@ -22,11 +22,11 @@ export default function ContactPage() {
         simply talking about cloud and DevOps, feel free to reach out.
       </p>
 
-      <div className="mt-10 flex flex-wrap items-center gap-5 md:gap-6">
+      <div className="mt-10 flex flex-wrap items-center gap-8 md:gap-10">
         <MagneticLink
           href="https://github.com/birenwithbrain/"
           external
-          className="inline-flex min-h-12 items-center rounded-md border border-cyan-400/20 bg-slate-900/70 px-5 py-3 text-sm font-medium text-slate-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-colors hover:border-cyan-300/40 hover:bg-slate-800"
+          className="inline-flex min-h-12 items-center rounded-md border border-white/20 bg-[#070B14] px-5 py-3 text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-colors hover:border-white/40 hover:bg-slate-900"
         >
           GitHub
         </MagneticLink>
@@ -34,21 +34,21 @@ export default function ContactPage() {
         <MagneticLink
           href="https://linkedin.com/in/birendra-sasmal"
           external
-          className="inline-flex min-h-12 items-center rounded-md border border-slate-800 px-5 py-3 text-sm font-medium transition-colors hover:bg-slate-900"
+          className="inline-flex min-h-12 items-center rounded-md border border-white bg-white px-5 py-3 text-sm font-medium text-[#070B14] shadow-sm transition-colors hover:border-slate-200 hover:bg-slate-100"
         >
           LinkedIn
         </MagneticLink>
 
         <MagneticLink
           href="mailto:birendrasasmal13@gmail.com"
-          className="inline-flex min-h-12 items-center rounded-md border border-cyan-300/30 bg-cyan-400/10 px-5 py-3 text-sm font-medium text-cyan-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-colors hover:border-cyan-200/50 hover:bg-cyan-400/15"
+          className="inline-flex min-h-12 items-center rounded-md border border-white/20 bg-[#070B14] px-5 py-3 text-sm font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-colors hover:border-white/40 hover:bg-slate-900"
         >
           Email Me
         </MagneticLink>
 
         <MagneticLink
           href="/resume"
-          className="inline-flex min-h-12 items-center rounded-md border border-slate-800 px-5 py-3 text-sm font-medium transition-colors hover:bg-slate-900"
+          className="inline-flex min-h-12 items-center rounded-md border border-white bg-white px-5 py-3 text-sm font-medium text-[#070B14] shadow-sm transition-colors hover:border-slate-200 hover:bg-slate-100"
         >
           View Resume
         </MagneticLink>
