@@ -63,9 +63,18 @@ export function ParticleName({ text }: { text: string }) {
       offCtx.font = style.font;
       offCtx.textAlign = "left";
       offCtx.textBaseline = "middle";
+      offCtx.letterSpacing = style.letterSpacing;
+      const baseSize = Number.parseFloat(style.fontSize);
       const metrics = offCtx.measureText(text);
-      const textWidth = metrics.width;
-      const left = Math.max(0, (width - textWidth) / 2);
+      const tracking = Number.parseFloat(style.letterSpacing) || 0;
+      const textWidth = metrics.width + tracking * Math.max(0, text.length - 1);
+      const fitScale = Math.min(1, (width * 0.98) / Math.max(1, textWidth));
+      if (fitScale < 1) {
+        offCtx.font = `${style.fontWeight} ${baseSize * fitScale}px ${style.fontFamily}`;
+      }
+      const fittedWidth = offCtx.measureText(text).width +
+        tracking * fitScale * Math.max(0, text.length - 1);
+      const left = Math.max(0, (width - fittedWidth) / 2);
       offCtx.fillStyle = "#ffffff";
       offCtx.fillText(text, left, height / 2);
 
@@ -209,7 +218,7 @@ export function ParticleName({ text }: { text: string }) {
   return (
     <h1
       ref={headingRef}
-      className="relative hidden text-[clamp(3.2rem,13vw,5.5rem)] font-semibold leading-[0.82] tracking-[-0.085em] text-white lg:block lg:whitespace-nowrap lg:text-[clamp(3.1rem,12.8vw,12.5rem)]"
+      className="relative hidden w-full text-[clamp(3.2rem,10vw,5.5rem)] font-semibold leading-[0.82] tracking-[-0.085em] text-white lg:block lg:whitespace-nowrap lg:text-[clamp(3.1rem,10vw,12.5rem)]"
     >
       <span className="invisible" aria-hidden="true">{text}</span>
       <canvas
