@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type ReactNode } from "react";
 import {
   motion,
   useMotionValue,
+  useReducedMotion,
   useSpring,
   useTransform,
 } from "framer-motion";
@@ -18,7 +19,7 @@ const MAX_STRETCH = 0.12;
 
 type MagneticLinkProps = {
   href: string;
-  children: React.ReactNode;
+  children: ReactNode;
   className: string;
   external?: boolean;
 };
@@ -30,6 +31,7 @@ export function MagneticLink({
   external = false,
 }: MagneticLinkProps) {
   const linkRef = useRef<HTMLAnchorElement>(null);
+  const reduceMotion = useReducedMotion();
   const pullX = useMotionValue(0);
   const pullY = useMotionValue(0);
   const x = useSpring(pullX, FOLLOW);
@@ -48,15 +50,15 @@ export function MagneticLink({
   });
 
   const transform = useTransform(() => {
-    const s = stretch.get();
-    const a = angle.get();
-    return `translate(${x.get()}px, ${y.get()}px) rotate(${a}rad) scale(${1 + s}, ${1 - s / 2}) rotate(${-a}rad)`;
+    const amount = stretch.get();
+    const direction = angle.get();
+    return `translate(${x.get()}px, ${y.get()}px) rotate(${direction}rad) scale(${1 + amount}, ${1 - amount / 2}) rotate(${-direction}rad)`;
   });
 
   const labelTransform = useTransform(() => {
-    const s = stretch.get();
-    const a = angle.get();
-    return `translate(${x.get() * LABEL_DEPTH}px, ${y.get() * LABEL_DEPTH}px) rotate(${a}rad) scale(${1 / (1 + s)}, ${1 / (1 - s / 2)}) rotate(${-a}rad)`;
+    const amount = stretch.get();
+    const direction = angle.get();
+    return `translate(${x.get() * LABEL_DEPTH}px, ${y.get() * LABEL_DEPTH}px) rotate(${direction}rad) scale(${1 / (1 + amount)}, ${1 / (1 - amount / 2)}) rotate(${-direction}rad)`;
   });
 
   const release = () => {
@@ -69,7 +71,7 @@ export function MagneticLink({
       className="relative"
       style={{ padding: FIELD, margin: -FIELD }}
       onPointerMove={(event) => {
-        if (event.pointerType === "touch" || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        if (reduceMotion || event.pointerType === "touch") return;
         const bounds = linkRef.current?.getBoundingClientRect();
         if (!bounds) return;
         const dx = event.clientX - (bounds.left + bounds.width / 2);
@@ -83,7 +85,7 @@ export function MagneticLink({
       }}
       onPointerLeave={release}
     >
-      <motion.div style={{ x, y, scaleX: useTransform(stretch, (value) => 1 + value), scaleY: useTransform(stretch, (value) => 1 - value / 2) }}>
+      <motion.div style={{ transform }}>
         <a
           ref={linkRef}
           href={href}
@@ -91,7 +93,10 @@ export function MagneticLink({
           target={external ? "_blank" : undefined}
           rel={external ? "noopener noreferrer" : undefined}
         >
-          <motion.span className="inline-flex items-center" style={{ x: useTransform(x, (value) => value * LABEL_DEPTH), y: useTransform(y, (value) => value * LABEL_DEPTH), transform: labelTransform }}>
+          <motion.span
+            className="inline-flex items-center"
+            style={{ transform: labelTransform }}
+          >
             {children}
           </motion.span>
         </a>
