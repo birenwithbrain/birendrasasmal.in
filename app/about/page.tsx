@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { ParticleName } from "@/components/about/particle-name";
 
 export const metadata: Metadata = {
   title: "About | Birendra Sasmal",
@@ -47,7 +46,9 @@ export default function AboutPage() {
         </div>
 
         <div className="relative z-10 order-1 mt-0 lg:order-2 lg:mt-0">
-          <ParticleName text="Birendra Sasmal" />
+          <h1 className="hidden text-[clamp(3.2rem,13vw,5.5rem)] font-semibold leading-[0.82] tracking-[-0.085em] text-white lg:block lg:whitespace-nowrap lg:text-[clamp(3.1rem,12.8vw,12.5rem)]">
+            Birendra Sasmal
+          </h1>
           <div className="mt-5 hidden flex-wrap items-center justify-between gap-4 border-t border-white/15 pt-4 text-[10px] tracking-[0.16em] text-cyan-50/55 sm:flex lg:mt-8 lg:text-xs">
             <span>LEARNING · BUILDING · ITERATING</span>
             <span>ENGINEERING PORTFOLIO / ABOUT</span>
