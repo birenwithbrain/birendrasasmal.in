@@ -13,11 +13,15 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <>
+    <div className="relative isolate min-h-full overflow-hidden bg-[#070B14] text-slate-100">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_50%_0%,rgba(30,64,175,0.16),transparent_48%)]"
+      />
       <Hero />
       <CommandCenter />
       <FeaturedProjects />
       <CertificationsPreview />
-    </>
+    </div>
   );
 }
