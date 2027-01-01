@@ -1,5 +1,8 @@
+
 import type { MetadataRoute } from "next";
 import { projects } from "@/data/projects";
+
+export const dynamic = "force-static";
 
 const siteUrl = "https://birendrasasmal.in";
 
