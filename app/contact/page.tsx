@@ -22,11 +22,11 @@ export default function ContactPage() {
         simply talking about cloud and DevOps, feel free to reach out.
       </p>
 
-      <div className="mt-10 flex flex-wrap items-center gap-1">
+      <div className="mt-10 flex flex-wrap items-center gap-5 md:gap-6">
         <MagneticLink
           href="https://github.com/birenwithbrain/"
           external
-          className="inline-flex min-h-12 items-center rounded-md border border-slate-800 px-5 py-3 text-sm font-medium transition-colors hover:bg-slate-900"
+          className="inline-flex min-h-12 items-center rounded-md border border-cyan-400/20 bg-slate-900/70 px-5 py-3 text-sm font-medium text-slate-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)] transition-colors hover:border-cyan-300/40 hover:bg-slate-800"
         >
           GitHub
         </MagneticLink>
@@ -41,7 +41,7 @@ export default function ContactPage() {
 
         <MagneticLink
           href="mailto:birendrasasmal13@gmail.com"
-          className="inline-flex min-h-12 items-center rounded-md bg-white px-5 py-3 text-sm font-medium text-slate-950 transition-opacity hover:opacity-90"
+          className="inline-flex min-h-12 items-center rounded-md border border-cyan-300/30 bg-cyan-400/10 px-5 py-3 text-sm font-medium text-cyan-100 shadow-[inset_0_1px_0_rgba(255,255,255,0.05)] transition-colors hover:border-cyan-200/50 hover:bg-cyan-400/15"
         >
           Email Me
         </MagneticLink>
