@@ -13,11 +13,11 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return (
-    <>
+    <div className="dark min-h-full bg-background text-foreground">
       <Hero />
       <CommandCenter />
       <FeaturedProjects />
       <CertificationsPreview />
-    </>
+    </div>
   );
 }
