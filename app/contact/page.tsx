@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { MagneticLink } from "@/components/contact/magnetic-link";
 
 export const metadata: Metadata = {
@@ -35,7 +34,7 @@ export default function ContactPage() {
         <MagneticLink
           href="https://linkedin.com/in/birendra-sasmal"
           external
-          className="inline-flex min-h-12 items-center rounded-md border border-border px-5 py-3 text-sm font-medium transition-colors hover:bg-muted"
+          className="inline-flex min-h-12 items-center rounded-md border border-slate-800 px-5 py-3 text-sm font-medium transition-colors hover:bg-slate-900"
         >
           LinkedIn
         </MagneticLink>
@@ -49,7 +48,7 @@ export default function ContactPage() {
 
         <MagneticLink
           href="/resume"
-          className="inline-flex min-h-12 items-center rounded-md border border-border px-5 py-3 text-sm font-medium transition-colors hover:bg-muted"
+          className="inline-flex min-h-12 items-center rounded-md border border-slate-800 px-5 py-3 text-sm font-medium transition-colors hover:bg-slate-900"
         >
           View Resume
         </MagneticLink>
