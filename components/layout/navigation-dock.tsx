@@ -50,7 +50,7 @@ const REST = 40;
 const PEAK = 68;
 const REACH = 140;
 const SIZE_SPRING = { mass: 0.1, stiffness: 170, damping: 12 };
-const TOOLTIP_DELAY = 300;
+const TOOLTIP_DELAY = 0;
 
 const HOP: { y: number[]; transition: Transition } = {
   y: [0, -22, 0, -9, 0],
@@ -177,7 +177,7 @@ function DockItem({
 
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute bottom-full left-1/2 mb-3 -translate-x-1/2 whitespace-nowrap rounded-md border border-white/10 bg-slate-950/90 px-2 py-1 text-[11px] font-medium text-white shadow-xl backdrop-blur-xl transition-[opacity,translate] duration-150 ${tooltip?.label === item.label ? "opacity-100" : "translate-y-1 opacity-0"} ${tooltip?.instant ? "transition-none" : ""}`}
+        className={`pointer-events-none absolute bottom-full left-1/2 mb-3 -translate-x-1/2 whitespace-nowrap rounded-lg border border-cyan-200/20 bg-slate-950/95 px-3 py-1.5 text-xs font-semibold tracking-[0.01em] text-cyan-50 shadow-[0_0_16px_-4px_rgba(34,211,238,0.55),0_6px_20px_-8px_rgba(0,0,0,0.8)] backdrop-blur-xl transition-[opacity,translate] duration-75 ease-out ${tooltip?.label === item.label ? "translate-y-0 opacity-100" : "translate-y-1 opacity-0"} ${tooltip?.instant ? "transition-none" : ""}`}
       >
         {item.label}
       </span>
