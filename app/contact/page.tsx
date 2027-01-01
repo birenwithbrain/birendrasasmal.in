@@ -22,7 +22,7 @@ export default function ContactPage() {
         simply talking about cloud and DevOps, feel free to reach out.
       </p>
 
-      <div className="mt-10 flex flex-wrap items-center gap-8 md:gap-10">
+      <div className="mt-10 flex flex-wrap items-center gap-16 md:gap-20">
         <MagneticLink
           href="https://github.com/birenwithbrain/"
           external
@@ -48,7 +48,7 @@ export default function ContactPage() {
 
         <MagneticLink
           href="/resume"
-          className="inline-flex min-h-12 items-center rounded-md border border-white bg-white px-5 py-3 text-sm font-medium text-[#070B14] shadow-sm transition-colors hover:border-slate-200 hover:bg-slate-100"
+          className="inline-flex md:hidden min-h-12 items-center rounded-md border border-white bg-white px-5 py-3 text-sm font-medium text-[#070B14] shadow-sm transition-colors hover:border-slate-200 hover:bg-slate-100"
         >
           View Resume
         </MagneticLink>
