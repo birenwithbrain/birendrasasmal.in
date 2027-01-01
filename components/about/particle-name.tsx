@@ -67,7 +67,8 @@ export function ParticleName({ text }: { text: string }) {
       const tracking = Number.parseFloat(style.letterSpacing) || 0;
       const textWidth = metrics.width + tracking * Math.max(0, text.length - 1);
       const horizontalScale = Math.min(1, (width * 0.995) / Math.max(1, textWidth));
-      const left = horizontalScale < 1 ? 0 : (width - textWidth) / 2;
+      // Keep the name aligned with the left edge of the original heading.
+      const left = 0;
       offCtx.setTransform(dpr * horizontalScale, 0, 0, dpr, 0, 0);
       offCtx.fillStyle = "#ffffff";
       offCtx.fillText(text, left, height / 2);
