@@ -152,7 +152,7 @@ function DockItem({
           {active && (
             <motion.span
               layoutId="portfolio-dock-active"
-              className="absolute inset-0 rounded-2xl border border-white/35 bg-white/[0.14] shadow-[0_0_24px_-8px_rgba(103,232,249,.55)]"
+              className="absolute inset-0 rounded-2xl border border-white/25 bg-white/[0.075] shadow-[0_0_24px_-8px_rgba(103,232,249,.55)]"
               transition={{ type: "spring", stiffness: 380, damping: 28 }}
             />
           )}
@@ -237,7 +237,7 @@ export function NavigationDock() {
           pointerX.set(Number.POSITIVE_INFINITY);
           hideTooltip();
         }}
-        className="pointer-events-auto relative flex h-[4.8rem] items-center gap-1 rounded-full border border-white/[0.22] bg-slate-500/55 px-3 shadow-[0_18px_55px_-24px_rgba(0,0,0,.85),inset_0_1px_0_rgba(255,255,255,.28),0_8px_30px_-16px_rgba(103,232,249,.38)] backdrop-blur-2xl backdrop-saturate-150 before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-gradient-to-b before:from-white/[.18] before:via-white/[.06] before:to-transparent before:content-[''] after:pointer-events-none after:absolute after:inset-px after:rounded-[inherit] after:border after:border-white/[.07] after:content-['']"
+        className="pointer-events-auto relative flex h-[4.8rem] items-center gap-1 rounded-full border border-white/[0.14] bg-slate-950/20 px-3 shadow-[0_18px_55px_-24px_rgba(0,0,0,.72),inset_0_1px_0_rgba(255,255,255,.12),0_8px_30px_-18px_rgba(103,232,249,.22)] backdrop-blur-2xl backdrop-saturate-[1.8] before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-gradient-to-b before:from-white/[.09] before:via-white/[.025] before:to-slate-950/[.12] before:content-[''] after:pointer-events-none after:absolute after:inset-px after:rounded-[inherit] after:border after:border-white/[.05] after:content-['']"
       >
         <div className="relative z-10 flex items-center gap-1">
           {ITEMS.map((item) => (
