@@ -38,11 +38,6 @@ export const credentialGroups: CredentialGroup[] = [
     }],
   },
   {
-    title: "Course Completion",
-    description: "Individual course certificates, listed separately from their parent specializations.",
-    credentials: [
-      { title: "DevSecOps with Multi Cloud", issuer: "NareshIT", category: "Course Completion", description: "Course completion credential for DevSecOps with Multi Cloud.", href: "https://www.linkedin.com/in/birendra-sasmal/overlay/Certifications/1393834492/treasury/?profileId=ACoAAE7yK-oBqqYxP_tcl6ZvIw0NChSBFBPQpKk", linkLabel: "View LinkedIn credential" },
-  {
     title: "Google Specializations",
     description: "Multi-course learning programs completed through Coursera.",
     credentials: [
@@ -72,6 +67,7 @@ export const credentialGroups: CredentialGroup[] = [
     title: "Course Completion",
     description: "Individual course certificates, listed separately from their parent specializations.",
     credentials: [
+      { title: "DevSecOps with Multi Cloud", issuer: "NareshIT", category: "Course Completion", description: "Course completion credential for DevSecOps with Multi Cloud.", href: "https://www.linkedin.com/in/birendra-sasmal/overlay/Certifications/1393834492/treasury/?profileId=ACoAAE7yK-oBqqYxP_tcl6ZvIw0NChSBFBPQpKk", linkLabel: "View LinkedIn credential" },
       { title: "Introduction to AI", issuer: "Google · Coursera", category: "Course Completion", issued: "August 26, 2026", credentialId: "M91E3APDF2YP", description: "An introductory course on artificial intelligence.", href: "https://coursera.org/verify/M91E3APDF2YP", linkLabel: "Verify course certificate" },
       { title: "Maximize Productivity With AI Tools", issuer: "Google · Coursera", category: "Course Completion", issued: "August 29, 2026", credentialId: "JVNAJN58E8JH", description: "Practical use of AI tools to support productivity and everyday work.", href: "https://coursera.org/verify/JVNAJN58E8JH", linkLabel: "Verify course certificate" },
       { title: "Discover the Art of Prompting", issuer: "Google · Coursera", category: "Course Completion", issued: "August 29, 2026", credentialId: "1XHAU3FJEPHL", description: "A course on developing and applying effective prompting techniques.", href: "https://coursera.org/verify/1XHAU3FJEPHL", linkLabel: "Verify course certificate" },
