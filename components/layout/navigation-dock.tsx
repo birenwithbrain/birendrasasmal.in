@@ -239,19 +239,6 @@ export function NavigationDock() {
         }}
         className="pointer-events-auto relative flex h-[4.8rem] items-center gap-1 rounded-full border border-white/[0.22] bg-slate-500/55 px-3 shadow-[0_18px_55px_-24px_rgba(0,0,0,.85),inset_0_1px_0_rgba(255,255,255,.28),0_8px_30px_-16px_rgba(103,232,249,.38)] backdrop-blur-2xl backdrop-saturate-150 before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-gradient-to-b before:from-white/[.18] before:via-white/[.06] before:to-transparent before:content-[''] after:pointer-events-none after:absolute after:inset-px after:rounded-[inherit] after:border after:border-white/[.07] after:content-['']"
       >
-        <Link
-          href="/"
-          aria-label="Birendra Sasmal, home"
-          className="relative z-20 grid size-11 shrink-0 place-items-center rounded-full text-base font-bold tracking-[-0.09em] text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200"
-        >
-          BS<span className="text-sky-300">.</span>
-        </Link>
-
-        <span
-          aria-hidden="true"
-          className="relative z-10 mx-1 h-8 w-px shrink-0 bg-white/25"
-        />
-
         <div className="relative z-10 flex items-center gap-1">
           {ITEMS.map((item) => (
             <DockItem
