@@ -46,9 +46,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
       <body className="min-h-screen bg-background font-sans">
-        <div className="flex min-h-screen flex-col pb-24 md:pb-0">
+        <div className="flex min-h-screen flex-col pb-8">
           <Navbar />
-          <main className="flex-1">{children}</main>
+          <main className="flex-1 pt-24 sm:pt-28">{children}</main>
           <Footer />
           <BackToTop />
         </div>
