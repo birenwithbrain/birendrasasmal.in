@@ -1,11 +1,9 @@
 import Link from "next/link";
+import { Github, Linkedin } from "lucide-react";
 
-const navigation = [
-  { name: "About", href: "/about" },
-  { name: "Projects", href: "/projects" },
-  { name: "Certifications", href: "/certifications" },
-  { name: "Resume", href: "/resume" },
-  { name: "Contact", href: "/contact" },
+const socials = [
+  { label: "GitHub", href: "https://github.com/birenwithbrain/", icon: Github },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/birendra-sasmal/", icon: Linkedin },
 ];
 
 export function Navbar() {
@@ -19,21 +17,20 @@ export function Navbar() {
         >
           BS<span className="text-sky-400">.</span>
         </Link>
-
-        <nav
-          aria-label="Primary navigation"
-          className="hidden items-center gap-8 md:flex"
-        >
-          {navigation.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="text-sm text-slate-300/80 transition-colors hover:text-white"
+        <div className="flex items-center gap-2">
+          {socials.map(({ label, href, icon: Icon }) => (
+            <a
+              key={label}
+              href={href}
+              target="_blank"
+              rel="noreferrer noopener"
+              aria-label={label}
+              className="grid size-9 place-items-center rounded-full text-slate-300/75 transition-colors hover:bg-white/[0.07] hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300"
             >
-              {item.name}
-            </Link>
+              <Icon className="size-[17px]" strokeWidth={1.8} />
+            </a>
           ))}
-        </nav>
+        </div>
       </div>
     </header>
   );
