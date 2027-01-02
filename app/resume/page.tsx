@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ResumeDownloadButton } from "@/components/resume/resume-download-button";
 
 export const metadata: Metadata = {
   title: "Resume | Birendra Sasmal",
@@ -32,13 +33,7 @@ export default function ResumePage() {
             View resume
           </a>
 
-          <a
-            href="/resume.pdf"
-            download="Birendra-Sasmal-Resume.pdf"
-            className="inline-flex rounded-md border border-slate-800 px-5 py-3 text-sm font-medium transition-colors hover:bg-slate-900"
-          >
-            Download PDF
-          </a>
+          <ResumeDownloadButton />
         </div>
       </div>
       </div>
