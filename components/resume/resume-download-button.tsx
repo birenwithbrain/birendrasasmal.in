@@ -48,12 +48,12 @@ export function ResumeDownloadButton() {
       const reader = response.body?.getReader();
       if (!reader) throw new Error("Download stream unavailable");
 
-      const chunks: Uint8Array[] = [];
+      const chunks: BlobPart[] = [];
       let received = 0;
       while (true) {
         const { done, value } = await reader.read();
         if (done) break;
-        chunks.push(value);
+        chunks.push(value.buffer.slice(value.byteOffset, value.byteOffset + value.byteLength) as ArrayBuffer);
         received += value.length;
         if (total > 0) {
           const next = Math.min(received / total, 1);
@@ -62,7 +62,7 @@ export function ResumeDownloadButton() {
         }
       }
 
-      const blob = new Blob(chunks as BlobPart[], { type: "application/pdf" });
+      const blob = new Blob(chunks, { type: "application/pdf" });
       const url = URL.createObjectURL(blob);
       const anchor = document.createElement("a");
       anchor.href = url;
