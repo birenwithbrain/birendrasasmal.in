@@ -46,12 +46,6 @@ export default function ContactPage() {
           Email Me
         </MagneticLink>
 
-        <MagneticLink
-          href="/resume"
-          className="inline-flex md:hidden min-h-12 items-center rounded-md border border-white bg-white px-5 py-3 text-sm font-medium text-[#070B14] shadow-sm transition-colors hover:border-slate-200 hover:bg-slate-100"
-        >
-          View Resume
-        </MagneticLink>
       </div>
       </div>
     </section>
